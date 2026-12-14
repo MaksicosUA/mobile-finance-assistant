@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1202" width="1280" height="1202" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Mobile Finance Assistant operation flow</title>
+<defs><filter id="s" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f232822"/></filter><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f81f7"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d29922"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5534b"/></marker><marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2da44e"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8957e5"/></marker></defs>
+<rect x="0" y="0" width="1280" height="1202" rx="20" fill="#f6f8fa"/>
+<g transform="translate(40,0)">
+<text x="0" y="52" font-size="26" font-weight="700" fill="#1f2328">How a sentence becomes a recorded operation</text>
+<text x="0" y="80" font-size="15" fill="#59636e">M1 → M10 is the happy path. Amber: something failed and the flow goes on. Red: it stops. Green: a shortcut that ends well.</text>
+<text x="0" y="146" font-size="13" font-weight="700" letter-spacing="1.2" fill="#59636e">ON THE PHONE · NOTHING IS WRITTEN YET</text>
+<g filter="url(#s)"><rect x="0.0" y="160" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="0.0" y="174" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="16.0" y="174" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="32.0" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M1</text>
+<text x="58.0" y="192" font-size="17" font-weight="650" fill="#1f2328">Speak or type</text>
+<text x="16.0" y="224" font-size="14" fill="#59636e">The phone&#x27;s recogniser</text>
+<text x="16.0" y="244" font-size="14" fill="#59636e">returns text only, until</text>
+<text x="16.0" y="264" font-size="14" fill="#59636e">Done or 15 s of silence.</text>
+<g filter="url(#s)"><rect x="247.5" y="160" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="247.5" y="174" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="263.5" y="174" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="279.5" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M2</text>
+<text x="305.5" y="192" font-size="17" font-weight="650" fill="#1f2328">Read</text>
+<text x="263.5" y="224" font-size="14" fill="#59636e">The server reads the</text>
+<text x="263.5" y="244" font-size="14" fill="#59636e">sentence into a proposal:</text>
+<text x="263.5" y="264" font-size="14" fill="#59636e">gaps, never guesses.</text>
+<g filter="url(#s)"><rect x="495.0" y="160" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="495.0" y="174" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="511.0" y="174" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="527.0" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M3</text>
+<text x="553.0" y="192" font-size="17" font-weight="650" fill="#1f2328">Review</text>
+<text x="511.0" y="224" font-size="14" fill="#59636e">The person checks amount,</text>
+<text x="511.0" y="244" font-size="14" fill="#59636e">date, wallet and category.</text>
+<g filter="url(#s)"><rect x="742.5" y="160" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="742.5" y="174" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="758.5" y="174" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="774.5" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M4</text>
+<text x="800.5" y="192" font-size="17" font-weight="650" fill="#1f2328">Evaluate</text>
+<text x="758.5" y="224" font-size="14" fill="#59636e">Finance Core checks the</text>
+<text x="758.5" y="244" font-size="14" fill="#59636e">draft and returns a hash.</text>
+<text x="758.5" y="264" font-size="14" fill="#59636e">Nothing is written.</text>
+<g filter="url(#s)"><rect x="990.0" y="160" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="990.0" y="174" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="1006.0" y="174" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="1022.0" y="191" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M5</text>
+<text x="1048.0" y="192" font-size="17" font-weight="650" fill="#1f2328">Queue</text>
+<text x="1006.0" y="224" font-size="14" fill="#59636e">The confirmed command is</text>
+<text x="1006.0" y="244" font-size="14" fill="#59636e">encrypted on the phone</text>
+<text x="1006.0" y="264" font-size="14" fill="#59636e">before it is sent.</text>
+<path d="M212.0,229.0 L243.5,229.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M459.5,229.0 L491.0,229.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M707.0,229.0 L738.5,229.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M954.5,229.0 L986.0,229.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M847.5,300 L847.5,321" fill="none" stroke="#e5534b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="740.5" y="324" width="214.0" height="30" rx="15" fill="#e5534b1f" stroke="#e5534b"/>
+<text x="847.5" y="344" font-size="13.5" font-weight="600" text-anchor="middle" fill="#e5534b">Refused · nothing written</text>
+<g filter="url(#s)"><rect x="0.0" y="398" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="0.0" y="412" width="4" height="110" rx="2" fill="#d29922"/>
+<rect x="16.0" y="412" width="50" height="24" rx="12" fill="#d2992222"/>
+<text x="41.0" y="429" font-size="13" font-weight="700" text-anchor="middle" fill="#d29922">M1.1</text>
+<text x="76.0" y="430" font-size="17" font-weight="650" fill="#1f2328">Voice screen</text>
+<text x="16.0" y="462" font-size="14" fill="#59636e">Microphone refused:</text>
+<text x="16.0" y="482" font-size="14" fill="#59636e">Android&#x27;s voice input</text>
+<text x="16.0" y="502" font-size="14" fill="#59636e">screen, no permission.</text>
+<g filter="url(#s)"><rect x="247.5" y="398" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="247.5" y="412" width="4" height="110" rx="2" fill="#d29922"/>
+<rect x="263.5" y="412" width="50" height="24" rx="12" fill="#d2992222"/>
+<text x="288.5" y="429" font-size="13" font-weight="700" text-anchor="middle" fill="#d29922">M2.1</text>
+<text x="323.5" y="430" font-size="17" font-weight="650" fill="#1f2328">Waits offline</text>
+<text x="263.5" y="462" font-size="14" fill="#59636e">No connection: the words</text>
+<text x="263.5" y="482" font-size="14" fill="#59636e">wait encrypted, at most 50</text>
+<text x="263.5" y="502" font-size="14" fill="#59636e">for 30 days.</text>
+<g filter="url(#s)"><rect x="990.0" y="398" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="990.0" y="412" width="4" height="110" rx="2" fill="#d29922"/>
+<rect x="1006.0" y="412" width="50" height="24" rx="12" fill="#d2992222"/>
+<text x="1031.0" y="429" font-size="13" font-weight="700" text-anchor="middle" fill="#d29922">M5.1</text>
+<text x="1066.0" y="430" font-size="17" font-weight="650" fill="#1f2328">Send again</text>
+<text x="1006.0" y="462" font-size="14" fill="#59636e">Timeout or a server error:</text>
+<text x="1006.0" y="482" font-size="14" fill="#59636e">the same command id,</text>
+<text x="1006.0" y="502" font-size="14" fill="#59636e">backing off up to 5 min.</text>
+<path d="M135.0,300 L135.0,394" fill="none" stroke="#d29922" stroke-width="2" stroke-linejoin="round" marker-end="url(#ay)"/>
+<path d="M75.0,396 L75.0,302" fill="none" stroke="#d29922" stroke-width="2" stroke-linejoin="round" marker-end="url(#ay)"/>
+<text x="145.0" y="342" font-size="13" fill="#d29922">refused</text>
+<text x="39.0" y="362" font-size="13" fill="#d29922">text</text>
+<path d="M382.5,300 L382.5,394" fill="none" stroke="#d29922" stroke-width="2" stroke-linejoin="round" marker-end="url(#ay)"/>
+<path d="M322.5,396 L322.5,302" fill="none" stroke="#d29922" stroke-width="2" stroke-linejoin="round" marker-end="url(#ay)"/>
+<text x="392.5" y="342" font-size="13" fill="#d29922">offline</text>
+<text x="272.5" y="362" font-size="13" fill="#d29922">online</text>
+<path d="M1125.0,300 L1125.0,394" fill="none" stroke="#d29922" stroke-width="2" stroke-linejoin="round" marker-end="url(#ay)"/>
+<path d="M1065.0,396 L1065.0,302" fill="none" stroke="#d29922" stroke-width="2" stroke-linejoin="round" marker-end="url(#ay)"/>
+<text x="1135.0" y="342" font-size="13" fill="#d29922">transient</text>
+<text x="1022.0" y="362" font-size="13" fill="#d29922">again</text>
+<rect x="-14" y="592" width="1228" height="580" rx="18" fill="none" stroke="#afb8c1" stroke-dasharray="7 7"/>
+<text x="121.0" y="622" font-size="13" font-weight="700" letter-spacing="1.2" fill="#59636e">ON THE SERVER</text>
+<rect x="271.0" y="603" width="358.4" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="450.2" y="623" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">Events carry identifiers only, never amounts</text>
+<path d="M1202.0,229.0 L1222.0,229.0 L1222.0,570 L105.0,570 L105.0,654" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<g filter="url(#s)"><rect x="0.0" y="658" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="0.0" y="672" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="16.0" y="672" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="32.0" y="689" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M6</text>
+<text x="58.0" y="690" font-size="17" font-weight="650" fill="#1f2328">Commit</text>
+<text x="16.0" y="722" font-size="14" fill="#59636e">Checked again; operation,</text>
+<text x="16.0" y="742" font-size="14" fill="#59636e">audit row and event in one</text>
+<text x="16.0" y="762" font-size="14" fill="#59636e">transaction.</text>
+<g filter="url(#s)"><rect x="247.5" y="658" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="247.5" y="672" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="263.5" y="672" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="279.5" y="689" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M7</text>
+<text x="305.5" y="690" font-size="17" font-weight="650" fill="#1f2328">Leader</text>
+<text x="263.5" y="722" font-size="14" fill="#59636e">One projector holds a</text>
+<text x="263.5" y="742" font-size="14" fill="#59636e">PostgreSQL lease and polls</text>
+<text x="263.5" y="762" font-size="14" fill="#59636e">every 2 s.</text>
+<g filter="url(#s)"><rect x="495.0" y="658" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="495.0" y="672" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="511.0" y="672" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="527.0" y="689" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M8</text>
+<text x="553.0" y="690" font-size="17" font-weight="650" fill="#1f2328">Rebuild</text>
+<text x="511.0" y="722" font-size="14" fill="#59636e">Home is rebuilt from the</text>
+<text x="511.0" y="742" font-size="14" fill="#59636e">stored facts, never from</text>
+<text x="511.0" y="762" font-size="14" fill="#59636e">the event.</text>
+<g filter="url(#s)"><rect x="742.5" y="658" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="742.5" y="672" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="758.5" y="672" width="32" height="24" rx="12" fill="#2f81f722"/>
+<text x="774.5" y="689" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M9</text>
+<text x="800.5" y="690" font-size="17" font-weight="650" fill="#1f2328">Publish</text>
+<text x="758.5" y="722" font-size="14" fill="#59636e">A new immutable revision</text>
+<text x="758.5" y="742" font-size="14" fill="#59636e">and the event&#x27;s ack, in one</text>
+<text x="758.5" y="762" font-size="14" fill="#59636e">transaction.</text>
+<g filter="url(#s)"><rect x="990.0" y="658" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="990.0" y="672" width="4" height="110" rx="2" fill="#2f81f7"/>
+<rect x="1006.0" y="672" width="41" height="24" rx="12" fill="#2f81f722"/>
+<text x="1026.5" y="689" font-size="13" font-weight="700" text-anchor="middle" fill="#2f81f7">M10</text>
+<text x="1057.0" y="690" font-size="17" font-weight="650" fill="#1f2328">Home</text>
+<text x="1006.0" y="722" font-size="14" fill="#59636e">GET /api/v2/home with an</text>
+<text x="1006.0" y="742" font-size="14" fill="#59636e">ETag; the snapshot is</text>
+<text x="1006.0" y="762" font-size="14" fill="#59636e">cached encrypted.</text>
+<path d="M212.0,727.0 L243.5,727.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M459.5,727.0 L491.0,727.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M707.0,727.0 L738.5,727.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M954.5,727.0 L986.0,727.0" fill="none" stroke="#8c959f" stroke-width="2" stroke-linejoin="round" marker-end="url(#ag)"/>
+<path d="M352.5,798 L352.5,819" fill="none" stroke="#e5534b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="241.7" y="822" width="221.6" height="30" rx="15" fill="#e5534b1f" stroke="#e5534b"/>
+<text x="352.5" y="842" font-size="13.5" font-weight="600" text-anchor="middle" fill="#e5534b">Content changed · conflict</text>
+<path d="M105.0,798 L105.0,819" fill="none" stroke="#2da44e" stroke-width="1.6" stroke-dasharray="6 6" stroke-linejoin="round" marker-end="url(#ae)"/>
+<rect x="13.200000000000003" y="822" width="183.6" height="30" rx="15" fill="#2da44e1f" stroke="#2da44e"/>
+<text x="105.0" y="842" font-size="13.5" font-weight="600" text-anchor="middle" fill="#2da44e">Same id · same answer</text>
+<path d="M1095.0,798 L1095.0,819" fill="none" stroke="#2da44e" stroke-width="1.6" stroke-dasharray="6 6" stroke-linejoin="round" marker-end="url(#ae)"/>
+<rect x="995.6" y="822" width="198.79999999999998" height="30" rx="15" fill="#2da44e1f" stroke="#2da44e"/>
+<text x="1095.0" y="842" font-size="13.5" font-weight="600" text-anchor="middle" fill="#2da44e">304 · cached copy stays</text>
+<g filter="url(#s)"><rect x="495.0" y="886" width="210" height="138" rx="14" fill="#ffffff" stroke="#d0d7de"/></g>
+<rect x="495.0" y="900" width="4" height="110" rx="2" fill="#d29922"/>
+<rect x="511.0" y="900" width="50" height="24" rx="12" fill="#d2992222"/>
+<text x="536.0" y="917" font-size="13" font-weight="700" text-anchor="middle" fill="#d29922">M8.1</text>
+<text x="571.0" y="918" font-size="17" font-weight="650" fill="#1f2328">Retry event</text>
+<text x="511.0" y="950" font-size="14" fill="#59636e">A failing event waits from</text>
+<text x="511.0" y="970" font-size="14" fill="#59636e">2 s and is tried up to 8</text>
+<text x="511.0" y="990" font-size="14" fill="#59636e">times.</text>
+<path d="M630.0,798 L630.0,882" fill="none" stroke="#d29922" stroke-width="2" stroke-linejoin="round" marker-end="url(#ay)"/>
+<path d="M570.0,884 L570.0,800" fill="none" stroke="#d29922" stroke-width="2" stroke-linejoin="round" marker-end="url(#ay)"/>
+<text x="640.0" y="840" font-size="13" fill="#d29922">fails</text>
+<path d="M707.0,955.0 L758.5,955.0" fill="none" stroke="#e5534b" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ar)"/>
+<rect x="762.5" y="940.0" width="107.6" height="30" rx="15" fill="#e5534b1f" stroke="#e5534b"/>
+<text x="816.3" y="960.0" font-size="13.5" font-weight="600" text-anchor="middle" fill="#e5534b">Dead letter</text>
+<text x="715.0" y="945.0" font-size="13" fill="#e5534b">8th</text>
+<text x="6.0" y="904" font-size="14" font-weight="650" fill="#1f2328">It wakes on finance.&lt;name&gt;.v1:</text>
+<rect x="6.0" y="918" width="155.20000000000002" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="83.60000000000001" y="938" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">operation.accepted</text>
+<rect x="169.20000000000002" y="918" width="155.20000000000002" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="246.8" y="938" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">operation.reversed</text>
+<rect x="6.0" y="956" width="147.8" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="79.9" y="976" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">transfer.accepted</text>
+<rect x="161.8" y="956" width="125.60000000000001" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="224.60000000000002" y="976" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">account.opened</text>
+<rect x="6.0" y="994" width="214.4" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="113.2" y="1014" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">account.baseline_corrected</text>
+<rect x="228.4" y="994" width="214.4" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="335.6" y="1014" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">account.timezone_corrected</text>
+<rect x="6.0" y="1032" width="140.4" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="76.2" y="1052" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">category.renamed</text>
+<rect x="154.4" y="1032" width="110.80000000000001" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="209.8" y="1052" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">goal.created</text>
+<rect x="273.20000000000005" y="1032" width="140.4" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="343.40000000000003" y="1052" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">goal.contributed</text>
+<rect x="6.0" y="1070" width="125.60000000000001" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="68.80000000000001" y="1090" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">goal.cancelled</text>
+<rect x="139.60000000000002" y="1070" width="170.0" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="224.60000000000002" y="1090" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">planned_cost.created</text>
+<rect x="6.0" y="1108" width="207.0" height="30" rx="15" fill="#8957e51f" stroke="#8957e5"/>
+<text x="109.5" y="1128" font-size="13.5" font-weight="600" text-anchor="middle" fill="#8957e5">planned_cost.transitioned</text>
+<text x="762.5" y="1001.0" font-size="14" fill="#59636e">An account whose rebuild keeps failing pauses</text>
+<text x="762.5" y="1021.0" font-size="14" fill="#59636e">alone, 1 min doubling to 1 h; the others go on.</text>
+</g></svg>
