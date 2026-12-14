@@ -1,84 +1,107 @@
 # Mobile Finance Assistant
 
-A mobile-first personal finance assistant built with Flutter and FastAPI. This
-repository holds the production source and both test suites. Product documents,
-project memory, and agent instructions are intentionally maintained outside it.
+A mobile-first personal finance assistant built with Flutter and FastAPI. A
+person says or writes a short sentence ("spent 12.50 on groceries yesterday");
+the app turns it into an operation they check and confirm, and shows balances,
+spending, budgets, goals and upcoming payments. This repository holds the
+production source and both test suites. Product documents, architecture
+decisions, project memory and agent instructions are intentionally kept outside
+it.
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MaksicosUA/mobile-finance-assistant/main/docs/assets/operation-flow-dark.svg">
+  <img alt="Operation flow: on the phone a sentence is spoken or typed, read by the server into a proposal, reviewed by the person, evaluated without writing anything, and encrypted in a local queue; refused microphone, missing connection and transient failures each have a recovery branch. On the server the command is committed with its audit row and event in one transaction, a single projector rebuilds Home from stored facts and publishes a new revision, and the phone reads Home with an ETag. A replayed command gets the same answer, changed content is a conflict, and an event that keeps failing is retried eight times and then dead-lettered." src="https://raw.githubusercontent.com/MaksicosUA/mobile-finance-assistant/main/docs/assets/operation-flow-light.svg">
+</picture>
+
+Nothing the phone hears or reads changes money. The sentence becomes a
+*proposal* that fills a form; the person confirms it; Finance Core evaluates the
+draft and only an explicitly confirmed command is committed, exactly once, by
+its command id. Home is never updated in place: a separate projector rebuilds it
+from PostgreSQL after each change, so Home can trail the stored facts by a
+moment but never contradict them.
+
+The picture is generated, never edited by hand. After changing the flow, a limit
+or an event name, update `tool/diagrams/operation_flow.py` and run
+`python3 tool/diagrams/operation_flow.py docs/assets`.
 
 ## Included
 
-- Responsive Home UI for 360–430 dp phones
-- Light and dark themes with four accent colors
-- Russian localization with an extensible ARB setup
-- Balance privacy masking and Android secure-screen protection
-- Monthly summary, trend chart, primary goal, upcoming payments, and recent
-  confirmed transactions
-- Loading, ready, empty, refreshing, partial, offline, expired-session, and
-  fatal-error states
-- Riverpod state management behind typed repository interfaces
-- Dio Home API with correlation IDs, bounded timeouts, typed failures, ETag,
-  `If-None-Match`, and stale-while-revalidate cache orchestration
-- Versioned AES-256-GCM Home snapshot cache with its key in platform secure
-  storage
-- Native login and registration flow with secure session restoration
-- Self-hosted FastAPI authentication backed by PostgreSQL
+**On the phone**
+
+- Home with the balance of the default wallet, the other wallets beneath it,
+  a large microphone, entry by sentence, and up to three upcoming payments
+- Analytics for 7 days, a month, a quarter, a year or any window, compared with
+  the window before; Goals, Profile, a notification centre and in-app updates
+- Voice through the phone's own recogniser, which hands back text only: no audio
+  enters the app or reaches the server (Google's recogniser does send it to
+  Google unless its offline language pack is used). It listens until Done, 15 s
+  of silence or 3 min, and falls back to Android's voice input screen when the
+  microphone is refused
+- A phrase said without a connection waits encrypted on the phone (at most 50,
+  for 30 days) until the server can read it
+- Russian, Ukrainian, English and German; the app follows the phone until told
+  otherwise
+- Light and dark themes, four accent colours, privacy masking of every amount,
+  Android secure-screen protection, 360–430 dp layouts and 200 % text scale
+- Loading, ready, empty, refreshing, partial, offline, expired-session and
+  fatal-error states on Home
+- Riverpod state behind typed repositories; Dio with correlation IDs, bounded
+  timeouts, typed failures, ETag and stale-while-revalidate
+- AES-256-GCM Home snapshot cache and an account-scoped encrypted SQLite outbox
+  for confirmed commands, with their keys in platform secure storage
+
+**On the server**
+
+- Self-hosted accounts: Argon2id, ten-minute access JWTs, rotating opaque
+  refresh tokens with replay detection, and immediate session revocation
 - A recovery code, shown once and stored only as a digest, that resets a
-  forgotten password without any email; changing a password while signed in
-  signs every other device out
-- Argon2id password hashing, ten-minute access JWTs, rotating opaque refresh
-  tokens, replay detection, and immediate server-side session revocation
+  forgotten password without any email
+- A deterministic sentence parser for all four languages that reports what it
+  cannot read as a gap instead of guessing
+- Finance Core: evaluate, then commit a confirmed command; every write is
+  idempotent and lands with an audit row and an identifier-only outbox event in
+  one transaction
+- A wallet per currency and transfers that record both amounts; no exchange
+  rate is stored, fetched or derived
+- Corrections and removals as append-only reversals, never edits
+- Categories with keywords, monthly budgets, savings goals with a contribution
+  ledger, planned and monthly recurring costs
+- A single-leader Home projector that rebuilds immutable revisions from
+  PostgreSQL, with bounded retries, dead letters and per-account isolation
+- Self-service data export (JSON and CSV) and account erasure scheduled seven
+  days out
+- Per-request rate limits and per-account list limits
 - `GET /api/v1/health`, open to anyone, saying only whether a request that needs
   the database would be served; a host timer asks it every five minutes and
   tells a watcher outside, and each nightly dump leaves the host sealed to a
   key the host does not hold (see `infra/docker/README.md`)
-- Authenticated `GET /api/v2/home` returning a persistent first-use empty state
-  or the newest account-scoped PostgreSQL Home projection; `/api/v1/home`
-  remains a fail-closed compatibility contract for representable revisions
-- Immutable, versioned Home read-model tables keyed by exact IANA timezone,
-  with Decimal money, explicit month boundaries, Finance consistency checks,
-  ordered child blocks, and stable ETag representations
-- Versioned `expense`/`income` operation evaluation and confirmed-commit API
-  with strict decimal-string money and captured IANA timezone semantics
-- Deterministic Finance Core validation with account-scoped command
-  idempotency, authoritative PostgreSQL operations, audit events, and a
-  transactional server outbox
-- Explicit first-account bootstrap with an immutable signed opening balance,
-  one authoritative default EUR account, and a canonical IANA timezone stored
-  on the authenticated user profile
-- Native Flutter review-and-confirm flow for first-account setup and structured
-  online income/expense entry, with exact command retries and bounded Home
-  projection convergence
-- Account-scoped encrypted SQLite outbox for confirmed operation commands,
-  with enqueue-before-network delivery, persisted retry/backoff, process-death
-  recovery, and exact idempotent replay after reconnect
-- Owned-account allocation for every new operation, protected by database
-  ownership/currency constraints and commit-time revalidation
-- Deterministic PostgreSQL outbox consumer that rebuilds immutable Home
-  revisions from the opening baseline and confirmed allocated operations
-- Alembic migrations for accounts, authentication sessions, Home read
-  projections, and authoritative finance operations
+- Alembic migrations for every table, and Docker Compose for one host behind
+  automatic TLS in `infra/docker/`
 
 The repository contains no production credential or real user financial data.
 The default Flutter build uses synthetic Home fixtures and does not require an
-account. Network builds enable the real authentication gate. The API exposes
-bounded first-account and confirmed-operation write paths, and the standalone
-projector consumes both server outboxes. The network Flutter build calls the
-account and operation endpoints through an explicit manual review flow.
-Cold-start offline drafting/evaluation, bank synchronization, speech-to-text,
-AI extraction, and full chat are not part of this slice.
+account; network builds enable the real authentication gate. Bank
+synchronization, model-based extraction, full chat and investments are not part
+of the product yet.
 
 ## Project layout
 
-- `lib/app/` — application shell, themes, settings, and privacy bridge
-- `lib/features/auth/` — authentication application, data, domain, and UI
-- `lib/features/finance_entry/` — account and operation review/confirm flow,
-  plus encrypted delivery of confirmed operations
-- `lib/features/home/` — Home domain, API/cache, application, and presentation
-- `lib/l10n/` — localization source and generated delegates
+- `lib/app/` — application shell, themes, language, settings and privacy bridge
+- `lib/core/` — money formatting, the HTTP client and native platform channels
+- `lib/features/` — one folder per feature: `auth`, `home`, `finance_entry`,
+  `voice_entry`, `wallets`, `transfers`, `budgets`, `timezone`, `profile`,
+  `notifications`, `app_update` and `account_data`
+- `lib/l10n/` — ARB sources for four languages and generated delegates
 - `contracts/home/v1/` — frozen original Home compatibility schema
 - `contracts/home/v2/` — current Home schema with authoritative date-only and
   nullable operation facts
 - `contracts/finance/v1/` — versioned Finance account and operation schemas
 - `services/api/` — FastAPI service, PostgreSQL adapters, and Alembic migrations
+- `infra/docker/` — the deployed stack: Compose, Caddy, backups and the watcher
+- `tool/` — build, version, publish and download-link scripts;
+  `tool/diagrams/` generates the README picture into `docs/assets/`
 - `test/` — Flutter unit, widget, golden, and contract tests
 - `services/api/tests/` — backend tests; `*_postgres_e2e.py` scripts need a
   live database and are not collected by default
@@ -122,7 +145,9 @@ uv run --project services/api \
 ```
 
 `mobile_finance_api.runtime:app` refuses to start without both required
-environment variables. The library entrypoint `mobile_finance_api.main:app`
+environment variables. Registration is open while
+`MFA_AUTH_REGISTRATION_ALLOWLIST` is unset or `*`; a comma-separated list admits
+only those addresses, and an empty value admits nobody. The library entrypoint `mobile_finance_api.main:app`
 remains deliberately fail-closed for adapter-based tests and embedding.
 
 Run the projector as a separate process; do not attach it to the FastAPI
@@ -169,8 +194,8 @@ and projector, take and verify a PostgreSQL backup, run `alembic upgrade head`,
 and only then start the new API and projector. Do not run old application
 processes against the upgraded outbox constraints.
 
-An authenticated user first creates the only v1 Finance account through an
-explicit review-and-confirm flow:
+An authenticated user first creates a Finance account through an explicit
+review-and-confirm flow:
 
 - `GET /api/v1/accounts` returns the authoritative setup state;
 - `POST /api/v1/accounts/evaluate` validates a strict account draft and returns
@@ -179,8 +204,10 @@ explicit review-and-confirm flow:
   canonical timezone, a hash-only audit event, and a minimal outbox event. An
   exact retry returns the same account with `idempotentReplay: true`.
 
-Account v1 supports exactly one active default account in `EUR`. Its signed
-decimal-string `openingBalance` is the account stock at the start of
+The first account becomes the default, in the currency the person chose, and
+settles the canonical timezone and the starting category catalogue. Later
+accounts are further wallets opened through the same pair, one currency each,
+inheriting the timezone. An account's signed decimal-string `openingBalance` is the account stock at the start of
 `openingBalanceOn` in `canonicalTimezone`; it is immutable and is never treated
 as income, expense, or a recent operation. Registration remains identity-only.
 The checked-in account contract is regenerated with:
@@ -195,7 +222,13 @@ Authenticated operation writes then use two endpoints:
 - `POST /api/v1/operations/evaluate` returns `REJECT` or a canonical
   `NEEDS_CONFIRMATION` draft hash without writing financial state;
 - `POST /api/v1/operations/commit` revalidates the confirmed draft and returns
-  `ACCEPT`, with `idempotentReplay: true` for an identical retry.
+  `ACCEPT`, with `idempotentReplay: true` for an identical retry;
+- `POST /api/v1/operations/correction` and `/removal` withdraw an operation by
+  an append-only reversal, writing the replacement in the same transaction.
+
+`POST /api/v1/operations/parse/v2` reads a sentence into a proposal that fills
+the form and writes nothing; a sentence that names two amounts in two
+currencies is offered as a transfer through `POST /api/v1/transfers/parse`.
 
 After explicit confirmation, Flutter encrypts and persists the exact commit
 command before the first HTTP request. A transient failure, lost response, or
@@ -204,11 +237,13 @@ draft hash, fields, and confirmation time. A pending command never changes the
 displayed balance. Only a strict server `ACCEPT` marks it synced and triggers a
 separate Home convergence. The first version of this outbox does not evaluate
 new commands without a network connection and does not run an OS background
-worker while the application is suspended.
+worker while the application is suspended. A phrase said offline waits as
+words, never parsed on the phone, until the server can read it.
 
 Operation v1 accepts only positive decimal-string `expense` and `income`
-amounts in `EUR`; other currencies fail closed until a verified ISO registry
-and exchange-rate policy exist. It resolves `today`/`yesterday` from the
+amounts, in the currency of the wallet they are recorded into. Money moves
+between wallets only as a transfer that records the amount on each side, so no
+exchange rate is stored anywhere. It resolves `today`/`yesterday` from the
 captured UTC instant and captured IANA timezone, which remains distinct from
 the user's canonical timezone while travelling. Every new operation requires
 an explicit active `accountId` owned by the authenticated user; the server
@@ -250,9 +285,10 @@ exists. Committing the operation first is deliberate: a lost transition leaves
 a visible outstanding plan, while the reverse order could hide a real payment.
 
 Planned-cost changes write an identifier-only event to a separate
-`planned_cost_outbox_events` table. The Home projector does not consume it yet;
-the rows accumulate so the upcoming-payments slice needs no backfill. The
-checked-in planned cost contract is regenerated with:
+`planned_cost_outbox_events` table, which the Home projector consumes to draw
+upcoming payments. A monthly rule generates ordinary planned instances, clamping
+its anchor day into short months. The checked-in planned cost contract is
+regenerated with:
 
 ```bash
 PYTHONPATH=services/api/src uv run --project services/api \
@@ -364,24 +400,20 @@ name, so a manifest never names a file that is not fully there. The API serves
 both behind the same bearer token as everything else, from a directory mounted
 read-only: the host distributes what it is given and can build or sign nothing.
 
-In the app the check is a button in Profile and nothing else — no polling and no
-check on launch. See [ADR 0026](docs/adr/0026-in-app-update-delivery.md).
+In the app the check is a button in Profile, plus a quiet check at start-up at
+most once every seven days while signed in. The app verifies the download
+against the published digest and hands it to Android's installer, which refuses
+anything not signed with the installed app's key.
 
 For device testing and for delivery use `tool/build_android_network_release.sh`,
 which signs with the stable key and upgrades in place. A release build without
 `MFA_ANDROID_KEY_PROPERTIES` is refused rather than falling back to the debug
 key — falling back is exactly what issue 0005 was.
 
-The network build reads the non-secret repository variables
-`ANDROID_DEBUG_API_BASE_URL` and `HOME_API_TIMEZONE`. Without them it uses
-`http://127.0.0.1:8000` and `Europe/Berlin`, suitable for `adb reverse`. Never
-put credentials, tokens, or other secrets in these variables or Dart defines:
-their values are compiled into the APK.
-
-GitHub-hosted runners generate an ephemeral debug signing key. APKs from
-different workflow runs therefore cannot be assumed to support
-`adb install -r`; a stable CI-only key stored in GitHub encrypted secrets is
-required before relying on in-place upgrades that retain application data.
+CI passes the non-secret repository variables `ANDROID_DEBUG_API_BASE_URL` and
+`HOME_API_TIMEZONE` to its fixture build, defaulting to `http://127.0.0.1:8000`
+and `Europe/Berlin`. Never put credentials, tokens, or other secrets in these
+variables or Dart defines: their values are compiled into the APK.
 
 Access and refresh tokens, their expiry metadata, the opaque account cache
 scope, and a session revision are stored as one versioned value in platform
@@ -402,16 +434,23 @@ privacy preference.
 - Authentication responses are marked `no-store`; API code has no payload or
   credential logging interceptor.
 
-TLS and distributed rate limiting are required before exposing the service to
-the public Internet. Email verification, password reset, MFA, signing-key
-rotation, and old-session cleanup are intentionally deferred.
+- Sign-in, registration and recovery are limited per email and per network
+  address, and every signed-in account has a read and a write rate; over a
+  limit the answer is `429` with `Retry-After`. At most two Argon2 hashes run at
+  once. The counts live in the process, which is correct for the single
+  uvicorn worker the deployment runs.
+- Ended sessions are pruned.
+
+The deployed service sits behind automatic TLS with only Caddy publishing
+ports. Email verification, MFA and signing-key rotation are not built.
 
 ## Runtime dependencies
 
 Mobile dependencies are open source and require no paid service: Riverpod,
 Dio, `flutter_secure_storage`, `cryptography`, `sqflite`, `path`,
-`path_provider`, and `shared_preferences`. Backend dependencies are FastAPI,
-Pydantic, SQLAlchemy, asyncpg, Alembic, argon2-cffi, PyJWT, email-validator,
-Uvicorn, and tzdata.
+`path_provider`, and `shared_preferences`. Speech recognition and the package
+installer are reached through small native channels, not packages. Backend
+dependencies are FastAPI, Pydantic, SQLAlchemy, asyncpg, Alembic, argon2-cffi,
+PyJWT, email-validator, Uvicorn, and tzdata.
 
 The minimum supported mobile platform versions are Android 24 and iOS 13.
