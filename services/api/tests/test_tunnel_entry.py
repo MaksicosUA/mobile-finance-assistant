@@ -16,9 +16,11 @@ def _caddyfile() -> str:
 def test_the_tunnel_port_is_published_on_loopback_only() -> None:
     compose = (_INFRA / "compose.yaml").read_text(encoding="utf-8")
 
-    published = re.findall(r'^\s+- "([\d.:]+)"$', compose, flags=re.MULTILINE)
+    published = re.findall(r'^\s+- "([^"\s]*\d+:\d+)"$', compose, flags=re.MULTILINE)
 
-    assert "80:80" in published
+    # A tunnel already holds 443 on its own address, so these can be narrowed.
+    assert "${MFA_PUBLIC_BIND:-}80:80" in published
+    assert "${MFA_PUBLIC_BIND:-}443:443" in published
     assert [entry for entry in published if "8088" in entry] == ["127.0.0.1:8088:8088"]
 
 
