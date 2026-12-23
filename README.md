@@ -454,3 +454,8 @@ dependencies are FastAPI, Pydantic, SQLAlchemy, asyncpg, Alembic, argon2-cffi,
 PyJWT, email-validator, Uvicorn, and tzdata.
 
 The minimum supported mobile platform versions are Android 24 and iOS 13.
+
+## License
+
+[MIT](LICENSE). The launcher icon (`ic_launcher*` under
+`android/app/src/main/res`) is its designer's work and is not covered by it.
