@@ -65,6 +65,21 @@ Certificates live in `$MFA_DATA_ROOT/caddy/data`, so recreating the container
 costs a few seconds and no reissue. This is how the download-link route was
 logged for twenty minutes on its first deploy (ADR 0026).
 
+## When the network cannot be reached from outside
+
+Behind a provider's shared address (CGNAT) forwarding ports on the router does
+nothing: the address the internet sees is not the router's. A tunnel started
+from the host works there, and nothing has to be opened. Caddy listens for it on
+`127.0.0.1:8088`, with the same rules as the public name. With Tailscale:
+
+    tailscale funnel --bg 8088
+
+Only that port goes out; everything else on the host stays where it was. TLS
+ends on this host, so the relay carries bytes it cannot read. The client's
+address comes from the tunnel and is believed on this port alone, which is what
+keeps the request limits counting people rather than the tunnel. The app must be
+built with the tunnel's name as `API_BASE_URL`.
+
 ## Running as an unprivileged login
 
 The account `POSTGRES_USER` names is a superuser, because the image makes it one.
