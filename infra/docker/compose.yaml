@@ -145,6 +145,8 @@ services:
     ports:
       - "80:80"
       - "443:443"
+      # For a tunnel running on this host, never for the network around it.
+      - "127.0.0.1:8088:8088"
     environment:
       MFA_DOMAIN: ${MFA_DOMAIN:?}
     volumes:
