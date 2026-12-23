@@ -74,6 +74,11 @@ from the host works there, and nothing has to be opened. Caddy listens for it on
 
     tailscale funnel --bg 8088
 
+The tunnel takes port 443 at its own address, so Caddy must not ask for every
+address or it fails to start after a reboot. In `.env`, with the colon:
+
+    MFA_PUBLIC_BIND=127.0.0.1:
+
 Only that port goes out; everything else on the host stays where it was. TLS
 ends on this host, so the relay carries bytes it cannot read. The client's
 address comes from the tunnel and is believed on this port alone, which is what

@@ -143,8 +143,11 @@ services:
     depends_on:
       - api
     ports:
-      - "80:80"
-      - "443:443"
+      # Every address unless MFA_PUBLIC_BIND narrows it. A tunnel on the host
+      # listens on 443 at its own address, and whichever of the two starts
+      # second after a reboot would find the port taken.
+      - "${MFA_PUBLIC_BIND:-}80:80"
+      - "${MFA_PUBLIC_BIND:-}443:443"
       # For a tunnel running on this host, never for the network around it.
       - "127.0.0.1:8088:8088"
     environment:
