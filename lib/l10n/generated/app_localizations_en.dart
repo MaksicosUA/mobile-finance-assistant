@@ -1796,6 +1796,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server is unavailable. Try later.';
 
   @override
+  String appUpdateFailedInterrupted(String received, String total) {
+    return 'The connection broke: $received of $total downloaded. What has arrived is kept, so it will not start over.';
+  }
+
+  @override
+  String get appUpdateContinueAction => 'Continue';
+
+  @override
+  String get appUpdateFailedStorage =>
+      'The update could not be saved on the phone. Check that there is enough room.';
+
+  @override
   String get appUpdateFailedServer =>
       'The server could not answer about updates.';
 

@@ -24,6 +24,14 @@ final installedVersionCodeProvider = Provider<int?>(
   (ref) => installedVersionCode,
 );
 
+/// How many tries in a row may bring nothing before a download gives up.
+const int silentTriesAllowed = 3;
+
+/// The breath taken before a broken download goes on.
+final updateRetryPauseProvider = Provider<Duration>(
+  (ref) => const Duration(seconds: 2),
+);
+
 /// The clock the weekly interval is measured against.
 final updateClockProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
@@ -58,16 +66,7 @@ final appUpdateControllerProvider =
 /// timer expired is the app interrupting rather than answering.
 class AppUpdateController extends Notifier<AppUpdateState> {
   bool _busy = false;
-
-  /// The package already given to Android, and the build it carries.
-  ///
-  /// Android reads that file on its own schedule — tens of megabytes, while
-  /// this app considers the hand-off finished the moment the intent is fired.
-  /// Downloading again used to begin by deleting it, which pulled the file out
-  /// from under the open installer and produced a refusal naming nothing
-  /// (issue 0010). Kept so a second press reopens the installer instead.
-  File? _handedOver;
-  String? _handedOverVersion;
+  Duration _pause = Duration.zero;
 
   FinanceEntryRepositoryClient get _repository =>
       ref.read(financeEntryRepositoryProvider);
@@ -78,8 +77,7 @@ class AppUpdateController extends Notifier<AppUpdateState> {
   AppUpdateState build() {
     ref.watch(authAccountEpochProvider);
     _busy = false;
-    _handedOver = null;
-    _handedOverVersion = null;
+    _pause = ref.watch(updateRetryPauseProvider);
     return const AppUpdateIdle();
   }
 
@@ -148,84 +146,55 @@ class AppUpdateController extends Notifier<AppUpdateState> {
     }
   }
 
-  /// Downloads the offered build, verifies it, and opens the installer.
+  /// Brings the offered build down, verifies it, and opens the installer.
+  ///
+  /// It starts from whatever is on the phone already. A verified package is
+  /// only offered again: Android reads it on its own schedule, and fetching it
+  /// anew would pull it out from under the open installer (issue 0010). A part
+  /// is continued, by this call as long as the line brings anything, and by the
+  /// next one after that (issue 0017).
   Future<void> downloadAndInstall(AppRelease release) async {
     if (_busy) return;
     _busy = true;
-    final handedOver = _handedOver;
-    if (handedOver != null &&
-        _handedOverVersion == release.versionName &&
-        handedOver.existsSync()) {
-      // This build is already downloaded, verified and in Android's hands.
-      // Offering it again is the whole answer: fetching it a second time would
-      // delete the file the installer is reading.
-      try {
-        await _installer.install(handedOver);
-        if (ref.mounted) state = AppUpdateHandedToInstaller(release);
-      } on AppUpdateInstallFailed {
-        if (ref.mounted) {
-          state = AppUpdateFailed(
-            AppUpdateFailureReason.installerUnavailable,
-            release: release,
-          );
-        }
-      } finally {
-        _busy = false;
-      }
-      return;
-    }
-    state = AppUpdateDownloading(release: release, receivedBytes: 0);
-    File? package;
     try {
       if (!await _installer.canInstall()) {
-        // Nothing is downloaded until the permission exists: 57 MB fetched to
-        // then be refused is a waste of someone's data.
+        // Nothing is downloaded until the permission exists: tens of megabytes
+        // fetched to then be refused are a waste of someone's data.
         if (ref.mounted) state = AppUpdateNeedsPermission(release);
         return;
       }
       final directory = await _installer.downloadDirectory();
-      package = File('${directory.path}/${release.versionName}.apk');
-      if (package.existsSync()) package.deleteSync();
-
-      final result = await _repository.downloadAppRelease(
-        savePath: package.path,
-        onProgress: (received, _) {
-          if (!ref.mounted) return;
-          final current = state;
-          if (current is! AppUpdateDownloading) return;
-          state = AppUpdateDownloading(
-            release: release,
-            receivedBytes: received,
-          );
-        },
-      );
       if (!ref.mounted) return;
-      if (result case FinanceEntryFailureResult(:final failure)) {
-        _discard(package);
-        state = AppUpdateFailed(_reasonFor(failure), release: release);
-        return;
-      }
+      final package = File('${directory.path}/${release.versionName}.apk');
+      final part = File('${package.path}.part');
+      _showReceived(release, _lengthOf(part));
 
-      final intact = await _installer.matchesDigest(
-        file: package,
-        sha256: release.sha256,
-      );
-      if (!ref.mounted) return;
-      if (!intact) {
-        // A file that does not match what was published is deleted rather than
-        // offered: handing it to the installer would only produce a refusal
-        // after another confirmation.
-        _discard(package);
-        state = AppUpdateFailed(
-          AppUpdateFailureReason.corruptedDownload,
-          release: release,
-        );
-        return;
+      if (!await _isPublished(package, release)) {
+        if (!ref.mounted) return;
+        final failed = await _bring(release, part);
+        if (!ref.mounted) return;
+        if (failed != null) {
+          state = failed;
+          return;
+        }
+        if (!await _isPublished(part, release)) {
+          // What does not match what was published is deleted rather than
+          // offered: the installer would only refuse it after another dialog.
+          _discard(part);
+          if (ref.mounted) {
+            state = AppUpdateFailed(
+              AppUpdateFailureReason.corruptedDownload,
+              release: release,
+            );
+          }
+          return;
+        }
+        // Takes the place of a package that did not match, if there was one.
+        part.renameSync(package.path);
       }
+      if (!ref.mounted) return;
 
       await _installer.install(package);
-      _handedOver = package;
-      _handedOverVersion = release.versionName;
       if (ref.mounted) state = AppUpdateHandedToInstaller(release);
     } on AppUpdateInstallFailed {
       if (ref.mounted) {
@@ -235,7 +204,6 @@ class AppUpdateController extends Notifier<AppUpdateState> {
         );
       }
     } on Object {
-      if (package != null) _discard(package);
       if (ref.mounted) {
         state = AppUpdateFailed(
           AppUpdateFailureReason.unreachable,
@@ -246,6 +214,50 @@ class AppUpdateController extends Notifier<AppUpdateState> {
       _busy = false;
     }
   }
+
+  /// Fills [part] until it is as long as the release, or says why it is not.
+  Future<AppUpdateFailed?> _bring(AppRelease release, File part) async {
+    if (_lengthOf(part) > release.sizeBytes) _discard(part);
+    var silent = 0;
+    while (_lengthOf(part) < release.sizeBytes) {
+      final before = _lengthOf(part);
+      final result = await _repository.downloadAppRelease(
+        savePath: part.path,
+        onProgress: (received, _) => _showReceived(release, received),
+      );
+      if (result is! FinanceEntryFailureResult<void>) return null;
+      final received = _lengthOf(part);
+      final reason = _reasonFor(result.failure);
+      silent = received > before ? 0 : silent + 1;
+      if (reason != AppUpdateFailureReason.unreachable ||
+          silent == silentTriesAllowed) {
+        return AppUpdateFailed(
+          reason == AppUpdateFailureReason.unreachable && received > 0
+              ? AppUpdateFailureReason.interrupted
+              : reason,
+          release: release,
+          receivedBytes: received,
+        );
+      }
+      await Future<void>.delayed(_pause);
+      if (!ref.mounted) return null;
+    }
+    return null;
+  }
+
+  void _showReceived(AppRelease release, int receivedBytes) {
+    if (!ref.mounted) return;
+    state = AppUpdateDownloading(
+      release: release,
+      receivedBytes: receivedBytes,
+    );
+  }
+
+  Future<bool> _isPublished(File file, AppRelease release) async =>
+      file.existsSync() &&
+      await _installer.matchesDigest(file: file, sha256: release.sha256);
+
+  static int _lengthOf(File file) => file.existsSync() ? file.lengthSync() : 0;
 
   Future<void> openPermissionSettings() async {
     await _installer.openPermissionSettings();
@@ -283,6 +295,8 @@ class AppUpdateController extends Notifier<AppUpdateState> {
     return switch (failure.kind) {
       FinanceEntryFailureKind.offline ||
       FinanceEntryFailureKind.timeout => AppUpdateFailureReason.unreachable,
+      FinanceEntryFailureKind.localStorage =>
+        AppUpdateFailureReason.storageUnavailable,
       _ => AppUpdateFailureReason.serverUnavailable,
     };
   }

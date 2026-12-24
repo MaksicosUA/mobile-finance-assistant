@@ -60,6 +60,18 @@ void main() {
     expect(left(), ['0.1.9.140.apk']);
   });
 
+  test('an unfinished download goes and stays by the same rule', () {
+    for (final code in [100, 120, 130, 140]) {
+      File('${updates.path}/0.1.9.$code.apk.part').writeAsBytesSync(const [1]);
+    }
+    package(130);
+    package(140);
+
+    removeInstalledPackages(updates, installedVersionCode: 120);
+
+    expect(left(), ['0.1.9.140.apk', '0.1.9.140.apk.part']);
+  });
+
   test('versions are compared as numbers, not as letters', () {
     package(999);
     package(9999);
@@ -75,7 +87,7 @@ void main() {
       'notes.txt',
       'latest.apk',
       '0.1.9.apk',
-      '0.1.9.100.apk.part',
+      '0.1.9.100.apk.tmp',
       'x0.1.9.100.apk',
     ]) {
       File('${updates.path}/$name').writeAsStringSync('kept');

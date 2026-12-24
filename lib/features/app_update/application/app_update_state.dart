@@ -71,8 +71,14 @@ enum AppUpdateFailureReason {
   /// The check or the download did not reach the server.
   unreachable,
 
+  /// Part of the update came and then the line broke. The part is kept.
+  interrupted,
+
   /// The server answered, but not with a usable release.
   serverUnavailable,
+
+  /// The phone could not keep the file, most often for want of room.
+  storageUnavailable,
 
   /// The download arrived and did not match the published digest.
   corruptedDownload,
@@ -85,11 +91,14 @@ enum AppUpdateFailureReason {
 
 @immutable
 final class AppUpdateFailed extends AppUpdateState {
-  const AppUpdateFailed(this.reason, {this.release});
+  const AppUpdateFailed(this.reason, {this.release, this.receivedBytes = 0});
 
   final AppUpdateFailureReason reason;
 
   /// Present when the failure happened after something was found, so the
   /// screen can offer to try that same version again.
   final AppRelease? release;
+
+  /// How much of [release] is on the phone and will not be fetched again.
+  final int receivedBytes;
 }

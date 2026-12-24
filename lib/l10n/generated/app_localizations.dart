@@ -3197,6 +3197,24 @@ abstract class AppLocalizations {
   /// **'Сервер недоступен. Попробуйте позже.'**
   String get appUpdateFailedUnreachable;
 
+  /// In-app update, a broken download (issue 0017).
+  ///
+  /// In ru, this message translates to:
+  /// **'Связь прервалась: скачано {received} из {total}. Скачанное сохранено, начинать заново не придётся.'**
+  String appUpdateFailedInterrupted(String received, String total);
+
+  /// In-app update, a broken download (issue 0017).
+  ///
+  /// In ru, this message translates to:
+  /// **'Продолжить'**
+  String get appUpdateContinueAction;
+
+  /// In-app update, the file could not be kept (issue 0017).
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить обновление на телефоне. Проверьте, хватает ли места.'**
+  String get appUpdateFailedStorage;
+
   /// In-app update (ADR 0026).
   ///
   /// In ru, this message translates to:

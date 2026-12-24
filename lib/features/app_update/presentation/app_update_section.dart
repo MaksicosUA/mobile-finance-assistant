@@ -158,51 +158,65 @@ class _Status extends ConsumerWidget {
             ),
           ],
         ),
-        AppUpdateFailed(:final reason, :final release) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Never colour alone: the icon and the words say the same
-                // thing.
-                Icon(
-                  Icons.error_outline,
-                  size: 18,
-                  color: Theme.of(context).colorScheme.error,
-                ),
-                const SizedBox(width: AppSpacing.xs),
-                Expanded(
-                  child: Text(
-                    key: const Key('app-update-failed'),
-                    switch (reason) {
-                      AppUpdateFailureReason.unreachable =>
-                        l10n.appUpdateFailedUnreachable,
-                      AppUpdateFailureReason.serverUnavailable =>
-                        l10n.appUpdateFailedServer,
-                      AppUpdateFailureReason.corruptedDownload =>
-                        l10n.appUpdateFailedCorrupted,
-                      AppUpdateFailureReason.installerUnavailable =>
-                        l10n.appUpdateFailedInstaller,
-                      AppUpdateFailureReason.authenticationRequired =>
-                        l10n.appUpdateFailedAuth,
-                    },
+        AppUpdateFailed(:final reason, :final release, :final receivedBytes) =>
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Never colour alone: the icon and the words say the same
+                  // thing.
+                  Icon(
+                    Icons.error_outline,
+                    size: 18,
+                    color: Theme.of(context).colorScheme.error,
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            OutlinedButton(
-              key: const Key('app-update-retry'),
-              onPressed: () => unawaited(
-                release == null
-                    ? controller.check()
-                    : controller.downloadAndInstall(release),
+                  const SizedBox(width: AppSpacing.xs),
+                  Expanded(
+                    child: Text(
+                      key: const Key('app-update-failed'),
+                      switch (reason) {
+                        AppUpdateFailureReason.unreachable =>
+                          l10n.appUpdateFailedUnreachable,
+                        AppUpdateFailureReason.interrupted =>
+                          l10n.appUpdateFailedInterrupted(
+                            _megabytes(receivedBytes),
+                            l10n.appUpdateMegabytes(
+                              _megabytes(release?.sizeBytes ?? 0),
+                            ),
+                          ),
+                        AppUpdateFailureReason.storageUnavailable =>
+                          l10n.appUpdateFailedStorage,
+                        AppUpdateFailureReason.serverUnavailable =>
+                          l10n.appUpdateFailedServer,
+                        AppUpdateFailureReason.corruptedDownload =>
+                          l10n.appUpdateFailedCorrupted,
+                        AppUpdateFailureReason.installerUnavailable =>
+                          l10n.appUpdateFailedInstaller,
+                        AppUpdateFailureReason.authenticationRequired =>
+                          l10n.appUpdateFailedAuth,
+                      },
+                    ),
+                  ),
+                ],
               ),
-              child: Text(l10n.appUpdateRetryAction),
-            ),
-          ],
-        ),
+              const SizedBox(height: AppSpacing.sm),
+              OutlinedButton(
+                key: const Key('app-update-retry'),
+                onPressed: () => unawaited(
+                  release == null
+                      ? controller.check()
+                      : controller.downloadAndInstall(release),
+                ),
+                child: Text(
+                  reason == AppUpdateFailureReason.interrupted
+                      ? l10n.appUpdateContinueAction
+                      : l10n.appUpdateRetryAction,
+                ),
+              ),
+            ],
+          ),
       },
     );
   }

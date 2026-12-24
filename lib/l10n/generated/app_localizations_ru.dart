@@ -1794,6 +1794,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сервер недоступен. Попробуйте позже.';
 
   @override
+  String appUpdateFailedInterrupted(String received, String total) {
+    return 'Связь прервалась: скачано $received из $total. Скачанное сохранено, начинать заново не придётся.';
+  }
+
+  @override
+  String get appUpdateContinueAction => 'Продолжить';
+
+  @override
+  String get appUpdateFailedStorage =>
+      'Не удалось сохранить обновление на телефоне. Проверьте, хватает ли места.';
+
+  @override
   String get appUpdateFailedServer => 'Сервер не смог ответить про обновления.';
 
   @override
