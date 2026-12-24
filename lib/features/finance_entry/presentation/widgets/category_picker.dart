@@ -63,6 +63,7 @@ class CategoryPicker extends StatelessWidget {
     required this.enabled,
     required this.onChanged,
     this.catalogueUnavailable = false,
+    this.onCreate,
     super.key,
   });
 
@@ -75,6 +76,9 @@ class CategoryPicker extends StatelessWidget {
   /// The catalogue could not be read. The field degrades to plain text rather
   /// than offering an empty list that looks like "you have no categories".
   final bool catalogueUnavailable;
+
+  /// Opens the creation of a category from here.
+  final VoidCallback? onCreate;
 
   @override
   Widget build(BuildContext context) {

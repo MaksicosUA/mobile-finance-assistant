@@ -2502,4 +2502,69 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get passwordChangeDone =>
       'Пароль змінено. На інших пристроях виконано вихід.';
+
+  @override
+  String get categoryPickerCreate => 'Створити категорію…';
+
+  @override
+  String get categoryCreateTitle => 'Нова категорія';
+
+  @override
+  String get categoryWordsTitle => 'За якими словами впізнавати';
+
+  @override
+  String get categoryWordsDescription =>
+      'Якщо таке слово є у фразі, операція потрапить сюди. Зніміть зайві.';
+
+  @override
+  String get categoryWordsSave => 'Додати позначені';
+
+  @override
+  String categoryWordTaken(String word, String category) {
+    return 'Слово «$word» уже веде до «$category» і залишилося там.';
+  }
+
+  @override
+  String get categoryWordsNoRoom =>
+      'У категорії вже 32 слова, більше не вміщується.';
+
+  @override
+  String get categoryWordsNotSaved =>
+      'Категорію створено, але слова не збереглися.';
+
+  @override
+  String categoryHiddenFound(String category) {
+    return 'Категорія «$category» вже є, але прихована. Повернути її?';
+  }
+
+  @override
+  String get categoryCreateFailed =>
+      'Категорію створити не вдалося. Можна повторити або підписати операцію текстом.';
+
+  @override
+  String get categoryUseCaption => 'Підписати текстом';
+
+  @override
+  String get categoryCreateDone => 'Готово';
+
+  @override
+  String learnWordTitle(String category) {
+    return 'Запам’ятати слово для «$category»?';
+  }
+
+  @override
+  String get learnWordDescription =>
+      'Наступного разу категорія знайдеться сама.';
+
+  @override
+  String get learnWordDecline => 'Не потрібно';
+
+  @override
+  String learnWordSaved(String word, String category) {
+    return 'Запам’ятав: «$word» веде до «$category».';
+  }
+
+  @override
+  String get learnWordFailed =>
+      'Операцію записано, а слово запам’ятати не вдалося.';
 }

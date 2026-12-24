@@ -4156,6 +4156,108 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Пароль изменён. На других устройствах выполнен выход.'**
   String get passwordChangeDone;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Создать категорию…'**
+  String get categoryPickerCreate;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Новая категория'**
+  String get categoryCreateTitle;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'По каким словам узнавать'**
+  String get categoryWordsTitle;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Если такое слово есть во фразе, операция попадёт сюда. Снимите лишние.'**
+  String get categoryWordsDescription;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Добавить отмеченные'**
+  String get categoryWordsSave;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Слово «{word}» уже ведёт в «{category}» и осталось там.'**
+  String categoryWordTaken(String word, String category);
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'В категории уже 32 слова, больше не помещается.'**
+  String get categoryWordsNoRoom;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория создана, но слова не сохранились.'**
+  String get categoryWordsNotSaved;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Категория «{category}» уже есть, но скрыта. Вернуть её?'**
+  String categoryHiddenFound(String category);
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Категорию создать не удалось. Можно повторить или подписать операцию текстом.'**
+  String get categoryCreateFailed;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Подписать текстом'**
+  String get categoryUseCaption;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Готово'**
+  String get categoryCreateDone;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Запомнить слово для «{category}»?'**
+  String learnWordTitle(String category);
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'В следующий раз категория найдётся сама.'**
+  String get learnWordDescription;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Не нужно'**
+  String get learnWordDecline;
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Запомнил: «{word}» ведёт в «{category}».'**
+  String learnWordSaved(String word, String category);
+
+  /// Words that lead to a category (ADR 0038).
+  ///
+  /// In ru, this message translates to:
+  /// **'Операция записана, а слово запомнить не удалось.'**
+  String get learnWordFailed;
 }
 
 class _AppLocalizationsDelegate

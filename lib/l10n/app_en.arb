@@ -673,5 +673,22 @@
   "credentialAuthentication": "Your session has ended. Sign in again. Nothing was changed.",
   "passwordChangeTitle": "Change password",
   "passwordChangeIntro": "After the change every other device is signed out, and you stay signed in here. Your recovery code does not change.",
-  "passwordChangeDone": "Password changed. Other devices were signed out."
+  "passwordChangeDone": "Password changed. Other devices were signed out.",
+  "categoryPickerCreate": "Create a category…",
+  "categoryCreateTitle": "New category",
+  "categoryWordsTitle": "Words to recognise it by",
+  "categoryWordsDescription": "If a sentence has one of these words, the operation goes here. Take off the ones you don't want.",
+  "categoryWordsSave": "Add the selected ones",
+  "categoryWordTaken": "“{word}” already leads to “{category}” and stayed there.",
+  "categoryWordsNoRoom": "The category already has 32 words, there is no room for more.",
+  "categoryWordsNotSaved": "The category was created, but its words were not saved.",
+  "categoryHiddenFound": "“{category}” already exists but is hidden. Bring it back?",
+  "categoryCreateFailed": "The category could not be created. Try again, or label the operation with text.",
+  "categoryUseCaption": "Label with text",
+  "categoryCreateDone": "Done",
+  "learnWordTitle": "Remember a word for “{category}”?",
+  "learnWordDescription": "Next time the category will be found by itself.",
+  "learnWordDecline": "No, thanks",
+  "learnWordSaved": "Remembered: “{word}” leads to “{category}”.",
+  "learnWordFailed": "The operation is recorded, but the word could not be remembered."
 }

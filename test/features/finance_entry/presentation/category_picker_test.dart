@@ -139,26 +139,36 @@ void main() {
       );
     });
 
-    testWidgets('free text stays reachable so entry is never blocked', (
+    // К-01: what was typed here used to stay a caption with no category behind
+    // it (issue 0015), so the list opens the creation of a real one instead.
+    testWidgets('creating is reached from the list and changes no choice', (
       tester,
     ) async {
-      CategoryChoice choice = const CategoryUnset();
+      CategoryChoice? reported;
+      var asked = 0;
       await _pumpPicker(
         tester,
-        choiceOf: () => choice,
-        onChanged: (value) => choice = value,
+        onChanged: (choice) => reported = choice,
+        onCreate: () => asked += 1,
       );
-
-      // No text field until the user asks for one: two inputs for one concept
-      // would be confusing.
-      expect(find.byKey(const Key('operation-category')), findsNothing);
 
       await tester.tap(find.byKey(const Key('operation-category-picker')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Другое (ввести текстом)').last);
+      expect(find.text('Другое (ввести текстом)'), findsNothing);
+      await tester.tap(find.text('Создать категорию…').last);
       await tester.pumpAndSettle();
 
-      expect(choice, isA<CategoryFreeText>());
+      expect(asked, 1);
+      expect(reported, isNull);
+      // The list goes back to what was chosen instead of showing the action.
+      expect(find.text('Создать категорию…'), findsNothing);
+    });
+
+    testWidgets('a caption already typed stays visible and editable', (
+      tester,
+    ) async {
+      await _pumpPicker(tester, choiceOf: () => const CategoryFreeText());
+
       expect(find.byKey(const Key('operation-category')), findsOneWidget);
     });
 
@@ -234,6 +244,7 @@ Future<void> _pumpPicker(
   WidgetTester tester, {
   CategoryChoice Function()? choiceOf,
   ValueChanged<CategoryChoice>? onChanged,
+  VoidCallback? onCreate,
   bool catalogueUnavailable = false,
   bool enabled = true,
   double textScale = 1,
@@ -265,6 +276,7 @@ Future<void> _pumpPicker(
               freeTextController: controller,
               enabled: enabled,
               catalogueUnavailable: catalogueUnavailable,
+              onCreate: onCreate,
               onChanged: (value) {
                 onChanged?.call(value);
                 setState(() => choice = value);

@@ -2497,4 +2497,68 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get passwordChangeDone =>
       'Пароль изменён. На других устройствах выполнен выход.';
+
+  @override
+  String get categoryPickerCreate => 'Создать категорию…';
+
+  @override
+  String get categoryCreateTitle => 'Новая категория';
+
+  @override
+  String get categoryWordsTitle => 'По каким словам узнавать';
+
+  @override
+  String get categoryWordsDescription =>
+      'Если такое слово есть во фразе, операция попадёт сюда. Снимите лишние.';
+
+  @override
+  String get categoryWordsSave => 'Добавить отмеченные';
+
+  @override
+  String categoryWordTaken(String word, String category) {
+    return 'Слово «$word» уже ведёт в «$category» и осталось там.';
+  }
+
+  @override
+  String get categoryWordsNoRoom =>
+      'В категории уже 32 слова, больше не помещается.';
+
+  @override
+  String get categoryWordsNotSaved =>
+      'Категория создана, но слова не сохранились.';
+
+  @override
+  String categoryHiddenFound(String category) {
+    return 'Категория «$category» уже есть, но скрыта. Вернуть её?';
+  }
+
+  @override
+  String get categoryCreateFailed =>
+      'Категорию создать не удалось. Можно повторить или подписать операцию текстом.';
+
+  @override
+  String get categoryUseCaption => 'Подписать текстом';
+
+  @override
+  String get categoryCreateDone => 'Готово';
+
+  @override
+  String learnWordTitle(String category) {
+    return 'Запомнить слово для «$category»?';
+  }
+
+  @override
+  String get learnWordDescription => 'В следующий раз категория найдётся сама.';
+
+  @override
+  String get learnWordDecline => 'Не нужно';
+
+  @override
+  String learnWordSaved(String word, String category) {
+    return 'Запомнил: «$word» ведёт в «$category».';
+  }
+
+  @override
+  String get learnWordFailed =>
+      'Операция записана, а слово запомнить не удалось.';
 }

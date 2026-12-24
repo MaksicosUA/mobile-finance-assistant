@@ -86,6 +86,8 @@ final class FinanceEntryFailure {
     required this.kind,
     required this.requestId,
     this.code,
+    this.takenWord,
+    this.takenBy,
     List<FinanceIssue> issues = const [],
     List<FinanceBaselineIssue> baselineIssues = const [],
     List<PlannedCostIssue> plannedCostIssues = const [],
@@ -102,6 +104,10 @@ final class FinanceEntryFailure {
   final FinanceEntryFailureKind kind;
   final String requestId;
   final FinanceEntryErrorCode? code;
+
+  /// The word a category was refused, and the category it already leads to.
+  final String? takenWord;
+  final String? takenBy;
   final List<FinanceIssue> issues;
   final List<FinanceBaselineIssue> baselineIssues;
   final List<PlannedCostIssue> plannedCostIssues;
