@@ -514,6 +514,8 @@
   "appUpdateNeedsPermission": "Android asks you to allow installs from this app. You only need to do this once.",
   "appUpdatePermissionAction": "Open settings",
   "appUpdateFailedUnreachable": "The server is unavailable. Try later.",
+  "appUpdateFailedInterrupted": "The connection broke: {received} of {total} downloaded. What has arrived is kept, so it will not start over.",
+  "appUpdateContinueAction": "Continue",
   "appUpdateFailedServer": "The server could not answer about updates.",
   "appUpdateFailedCorrupted": "The downloaded file was damaged and has been deleted. Try again.",
   "appUpdateFailedInstaller": "Could not open the Android installer.",

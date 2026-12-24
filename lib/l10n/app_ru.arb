@@ -1591,6 +1591,22 @@
   "@appUpdateFailedUnreachable": {
     "description": "In-app update (ADR 0026)."
   },
+  "appUpdateFailedInterrupted": "Связь прервалась: скачано {received} из {total}. Скачанное сохранено, начинать заново не придётся.",
+  "@appUpdateFailedInterrupted": {
+    "description": "In-app update, a broken download (issue 0017).",
+    "placeholders": {
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "appUpdateContinueAction": "Продолжить",
+  "@appUpdateContinueAction": {
+    "description": "In-app update, a broken download (issue 0017)."
+  },
   "appUpdateFailedServer": "Сервер не смог ответить про обновления.",
   "@appUpdateFailedServer": {
     "description": "In-app update (ADR 0026)."

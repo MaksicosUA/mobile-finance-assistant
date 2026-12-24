@@ -514,6 +514,8 @@
   "appUpdateNeedsPermission": "Android просить дозволити встановлення із цього застосунку. Це робиться один раз.",
   "appUpdatePermissionAction": "Відкрити налаштування",
   "appUpdateFailedUnreachable": "Сервер недоступний. Спробуйте пізніше.",
+  "appUpdateFailedInterrupted": "Зв'язок перервався: завантажено {received} з {total}. Завантажене збережено, починати спочатку не доведеться.",
+  "appUpdateContinueAction": "Продовжити",
   "appUpdateFailedServer": "Сервер не зміг відповісти про оновлення.",
   "appUpdateFailedCorrupted": "Файл завантажився пошкодженим і його видалено. Спробуйте ще раз.",
   "appUpdateFailedInstaller": "Не вдалося відкрити інсталятор Android.",

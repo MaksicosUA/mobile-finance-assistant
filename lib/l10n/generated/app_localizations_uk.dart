@@ -1796,6 +1796,14 @@ class AppLocalizationsUk extends AppLocalizations {
       'Сервер недоступний. Спробуйте пізніше.';
 
   @override
+  String appUpdateFailedInterrupted(String received, String total) {
+    return 'Зв\'язок перервався: завантажено $received з $total. Завантажене збережено, починати спочатку не доведеться.';
+  }
+
+  @override
+  String get appUpdateContinueAction => 'Продовжити';
+
+  @override
   String get appUpdateFailedServer =>
       'Сервер не зміг відповісти про оновлення.';
 

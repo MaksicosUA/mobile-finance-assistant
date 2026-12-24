@@ -1,10 +1,12 @@
 import 'dart:convert';
+import 'dart:io' show FileSystemException, IOException;
 import 'dart:math';
 
 import 'package:dio/dio.dart';
 
 import '../domain/finance_entry_models.dart';
 import '../domain/finance_entry_result.dart';
+import 'resumable_download.dart';
 
 typedef FinanceRequestIdFactory = String Function();
 
@@ -870,13 +872,46 @@ final class FinanceEntryApi implements FinanceEntryApiClient {
     required String accessToken,
     required String savePath,
     required void Function(int received, int total) onProgress,
-  }) {
-    return _downloadTo(
-      '/api/v1/app/download',
-      accessToken: accessToken,
-      savePath: savePath,
-      onProgress: onProgress,
-    );
+  }) async {
+    final requestId = _safeRequestId(_requestIdFactory);
+    final token = _safeAccessToken(accessToken);
+    if (token == null) {
+      return _failure(
+        kind: FinanceEntryFailureKind.unauthenticated,
+        requestId: requestId,
+      );
+    }
+    try {
+      await continueDownload(
+        _dio,
+        _baseUri.resolve('/api/v1/app/download'),
+        savePath: savePath,
+        headers: {
+          'Authorization': 'Bearer $token',
+          'X-Correlation-ID': requestId,
+        },
+        onProgress: onProgress,
+      );
+      return FinanceEntrySuccess<void>(requestId: requestId, value: null);
+    } on DioException catch (error) {
+      return _downloadFailure(error, requestId: requestId);
+    } on FormatException {
+      return _failure(
+        kind: FinanceEntryFailureKind.malformedResponse,
+        requestId: requestId,
+      );
+    } on FileSystemException {
+      return _failure(
+        kind: FinanceEntryFailureKind.localStorage,
+        requestId: requestId,
+      );
+    } on IOException {
+      // The line broke while the file was coming down it.
+      return _failure(
+        kind: FinanceEntryFailureKind.offline,
+        requestId: requestId,
+      );
+    }
   }
 
   @override
@@ -921,14 +956,13 @@ final class FinanceEntryApi implements FinanceEntryApiClient {
 
   /// Streams one authenticated response straight into a file.
   ///
-  /// For the answers that are files rather than values — a build tens of
-  /// megabytes long, or a copy of someone's whole financial record — which are
-  /// written to disk as they arrive instead of being decoded in memory.
+  /// For the answers that are files rather than values, a copy of someone's
+  /// whole financial record, which are written to disk as they arrive instead
+  /// of being decoded in memory.
   Future<FinanceEntryResult<void>> _downloadTo(
     String path, {
     required String accessToken,
     required String savePath,
-    void Function(int received, int total)? onProgress,
   }) async {
     final requestId = _safeRequestId(_requestIdFactory);
     final token = _safeAccessToken(accessToken);
@@ -942,7 +976,6 @@ final class FinanceEntryApi implements FinanceEntryApiClient {
       await _dio.download(
         _baseUri.resolve(path).toString(),
         savePath,
-        onReceiveProgress: onProgress,
         options: Options(
           headers: <String, Object>{
             'Authorization': 'Bearer $token',
@@ -957,32 +990,39 @@ final class FinanceEntryApi implements FinanceEntryApiClient {
       );
       return FinanceEntrySuccess<void>(requestId: requestId, value: null);
     } on DioException catch (error) {
-      final statusCode = error.response?.statusCode;
-      if (statusCode == 401 || statusCode == 403) {
-        return _failure(
-          kind: FinanceEntryFailureKind.unauthenticated,
-          requestId: requestId,
-        );
-      }
-      return _failure(
-        kind: switch (error.type) {
-          DioExceptionType.connectionTimeout ||
-          DioExceptionType.receiveTimeout ||
-          DioExceptionType.sendTimeout => FinanceEntryFailureKind.timeout,
-          DioExceptionType.connectionError => FinanceEntryFailureKind.offline,
-          _ =>
-            statusCode == null
-                ? FinanceEntryFailureKind.offline
-                : FinanceEntryFailureKind.serviceUnavailable,
-        },
-        requestId: requestId,
-      );
+      return _downloadFailure(error, requestId: requestId);
     } on Object {
       return _failure(
         kind: FinanceEntryFailureKind.unknown,
         requestId: requestId,
       );
     }
+  }
+
+  FinanceEntryResult<void> _downloadFailure(
+    DioException error, {
+    required String requestId,
+  }) {
+    final statusCode = error.response?.statusCode;
+    if (statusCode == 401 || statusCode == 403) {
+      return _failure(
+        kind: FinanceEntryFailureKind.unauthenticated,
+        requestId: requestId,
+      );
+    }
+    return _failure(
+      kind: switch (error.type) {
+        DioExceptionType.connectionTimeout ||
+        DioExceptionType.receiveTimeout ||
+        DioExceptionType.sendTimeout => FinanceEntryFailureKind.timeout,
+        DioExceptionType.connectionError => FinanceEntryFailureKind.offline,
+        _ =>
+          statusCode == null
+              ? FinanceEntryFailureKind.offline
+              : FinanceEntryFailureKind.serviceUnavailable,
+      },
+      requestId: requestId,
+    );
   }
 
   @override

@@ -1816,6 +1816,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Server nicht erreichbar. Versuch es später noch einmal.';
 
   @override
+  String appUpdateFailedInterrupted(String received, String total) {
+    return 'Die Verbindung ist abgebrochen: $received von $total geladen. Das Geladene bleibt erhalten, es geht nicht von vorn los.';
+  }
+
+  @override
+  String get appUpdateContinueAction => 'Fortsetzen';
+
+  @override
   String get appUpdateFailedServer =>
       'Der Server konnte keine Auskunft zu Updates geben.';
 
