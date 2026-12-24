@@ -10,6 +10,7 @@ import '../../finance_entry/domain/finance_entry_models.dart';
 import '../../finance_entry/domain/finance_entry_result.dart';
 import '../data/app_update_installer.dart';
 import '../data/app_update_schedule_store.dart';
+import '../data/downloaded_updates.dart';
 import 'app_update_state.dart';
 
 export 'app_update_state.dart';
@@ -27,6 +28,23 @@ final installedVersionCodeProvider = Provider<int?>(
 final updateClockProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
 );
+
+/// Clears the packages of updates that are already installed, once per start.
+///
+/// It needs no account and has nothing to tell anyone: a folder that cannot be
+/// read is tried again at the next start (issue 0016).
+final installedPackagesCleanupProvider = FutureProvider<void>((ref) async {
+  final installed = ref.watch(installedVersionCodeProvider);
+  if (installed == null) return;
+  try {
+    removeInstalledPackages(
+      await ref.watch(appUpdateInstallerProvider).downloadDirectory(),
+      installedVersionCode: installed,
+    );
+  } on Object {
+    return;
+  }
+});
 
 final appUpdateControllerProvider =
     NotifierProvider.autoDispose<AppUpdateController, AppUpdateState>(
