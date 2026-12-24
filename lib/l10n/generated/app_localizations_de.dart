@@ -725,7 +725,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get manualOperationDescription =>
-      'Schreib es in einem Satz oder fülle die Felder selbst aus. Sprechen kannst du auf der Startseite.';
+      'Fülle die Felder aus. Sprache und automatische Erkennung werden hier noch nicht genutzt.';
 
   @override
   String get accountLabel => 'Konto';

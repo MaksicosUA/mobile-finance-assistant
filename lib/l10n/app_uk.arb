@@ -206,7 +206,7 @@
   "editAction": "Змінити",
   "accountCreatedNotice": "Рахунок підтверджено. Тепер додайте першу операцію.",
   "manualOperationTitle": "Додайте операцію вручну",
-  "manualOperationDescription": "Напишіть однією фразою або заповніть поля самі. Сказати голосом можна на головному екрані.",
+  "manualOperationDescription": "Заповніть структуровані поля. Голос і автоматичне розпізнавання поки не використовуються.",
   "accountLabel": "Рахунок",
   "operationExpense": "Витрата",
   "operationIncome": "Дохід",

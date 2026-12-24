@@ -206,7 +206,7 @@
   "editAction": "Ändern",
   "accountCreatedNotice": "Konto bestätigt. Erfasse jetzt deine erste Buchung.",
   "manualOperationTitle": "Buchung manuell erfassen",
-  "manualOperationDescription": "Schreib es in einem Satz oder fülle die Felder selbst aus. Sprechen kannst du auf der Startseite.",
+  "manualOperationDescription": "Fülle die Felder aus. Sprache und automatische Erkennung werden hier noch nicht genutzt.",
   "accountLabel": "Konto",
   "operationExpense": "Ausgabe",
   "operationIncome": "Einnahme",

@@ -206,7 +206,7 @@
   "editAction": "Edit",
   "accountCreatedNotice": "Account confirmed. Now add your first transaction.",
   "manualOperationTitle": "Add a transaction manually",
-  "manualOperationDescription": "Write it in one sentence or fill in the fields yourself. To say it aloud, use the microphone on the home screen.",
+  "manualOperationDescription": "Fill in the fields. Voice and automatic recognition are not used yet.",
   "accountLabel": "Account",
   "operationExpense": "Expense",
   "operationIncome": "Income",

@@ -717,7 +717,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get manualOperationDescription =>
-      'Напишите одной фразой или заполните поля сами. Сказать голосом можно на главном экране.';
+      'Заполните структурированные поля. Голос и автоматическое распознавание пока не используются.';
 
   @override
   String get accountLabel => 'Счёт';

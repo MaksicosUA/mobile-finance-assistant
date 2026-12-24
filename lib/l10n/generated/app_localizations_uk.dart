@@ -719,7 +719,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get manualOperationDescription =>
-      'Напишіть однією фразою або заповніть поля самі. Сказати голосом можна на головному екрані.';
+      'Заповніть структуровані поля. Голос і автоматичне розпізнавання поки не використовуються.';
 
   @override
   String get accountLabel => 'Рахунок';
