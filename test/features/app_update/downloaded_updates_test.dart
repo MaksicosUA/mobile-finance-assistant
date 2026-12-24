@@ -84,7 +84,8 @@ void main() {
 
     removeInstalledPackages(updates, installedVersionCode: 120);
 
-    expect(left(), hasLength(5));
+    // Five files and the folder.
+    expect(updates.listSync(), hasLength(6));
     expect(Directory('${updates.path}/0.1.9.100.apk').existsSync(), isTrue);
   });
 
@@ -173,7 +174,7 @@ Future<void> _openApp(WidgetTester tester, AppUpdateInstaller installer) async {
       child: const FinanceApp(),
     ),
   );
-  await tester.pump(const Duration(milliseconds: 100));
+  await tester.pumpAndSettle();
 }
 
 final class _SignedOutAuth extends AuthController {
