@@ -1352,7 +1352,7 @@ abstract class AppLocalizations {
   /// No description provided for @manualOperationDescription.
   ///
   /// In ru, this message translates to:
-  /// **'Заполните структурированные поля. Голос и автоматическое распознавание пока не используются.'**
+  /// **'Напишите одной фразой или заполните поля сами. Сказать голосом можно на главном экране.'**
   String get manualOperationDescription;
 
   /// No description provided for @accountLabel.

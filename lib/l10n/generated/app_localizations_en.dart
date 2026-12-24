@@ -718,7 +718,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get manualOperationDescription =>
-      'Fill in the fields. Voice and automatic recognition are not used yet.';
+      'Write it in one sentence or fill in the fields yourself. To say it aloud, use the microphone on the home screen.';
 
   @override
   String get accountLabel => 'Account';
