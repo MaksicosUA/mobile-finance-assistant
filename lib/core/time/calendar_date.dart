@@ -9,11 +9,11 @@ final class CalendarDate implements Comparable<CalendarDate> {
   /// Throws an [ArgumentError] for a day that does not exist.
   factory CalendarDate(int year, int month, int day) {
     final moment = DateTime.utc(year, month, day);
+    // A day a month does not have lands in another month.
     if (year < 1 ||
         year > 9999 ||
         moment.year != year ||
-        moment.month != month ||
-        moment.day != day) {
+        moment.month != month) {
       throw ArgumentError('There is no such day.');
     }
     return CalendarDate._(moment);

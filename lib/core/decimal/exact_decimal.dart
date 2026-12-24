@@ -82,7 +82,6 @@ final class ExactDecimal implements Comparable<ExactDecimal> {
     required Rounding rounding,
   }) {
     RangeError.checkNotNegative(scale, 'scale');
-    if (divisor.isZero) throw UnsupportedError('Division by zero.');
     final shift = scale + divisor._scale - _scale;
     return ExactDecimal._(
       _divide(
