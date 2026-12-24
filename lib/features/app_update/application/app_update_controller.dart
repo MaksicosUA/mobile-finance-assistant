@@ -35,7 +35,6 @@ final updateClockProvider = Provider<DateTime Function()>(
 /// read is tried again at the next start (issue 0016).
 final installedPackagesCleanupProvider = FutureProvider<void>((ref) async {
   final installed = ref.watch(installedVersionCodeProvider);
-  if (installed == null) return;
   try {
     removeInstalledPackages(
       await ref.watch(appUpdateInstallerProvider).downloadDirectory(),
