@@ -222,6 +222,16 @@ void main() {
     expect(line.startedFrom, hasLength(1));
   });
 
+  test('a phone with no room is told so, once', () async {
+    final line = _Line([_Try(0, _End.noRoom)]);
+    final (container, _) = start(line);
+
+    final state = await press(container) as AppUpdateFailed;
+
+    expect(state.reason, AppUpdateFailureReason.storageUnavailable);
+    expect(line.startedFrom, hasLength(1));
+  });
+
   test('nobody keeps trying for someone who has left', () async {
     final line = _Line([_Try(10), _Try(10), _Try(10)])..gate = Completer();
     final (container, installer) = start(line);
@@ -238,8 +248,9 @@ void main() {
     expect(part.existsSync(), isTrue);
   });
 
-  test('progress never goes back over a break', () async {
-    final line = _Line([_Try(10), _Try(15), _Try(5, _End.whole)]);
+  test('progress starts at the part and never goes back', () async {
+    part.writeAsBytesSync(_package.sublist(0, 6));
+    final line = _Line([_Try(4), _Try(15), _Try(5, _End.whole)]);
     final (container, _) = start(line);
     final shown = <int>[];
     container.listen(appUpdateControllerProvider, (_, next) {
@@ -248,6 +259,7 @@ void main() {
 
     await press(container);
 
+    expect(shown.first, 6);
     expect(shown, [...shown]..sort());
     expect(shown.last, 30);
   });
@@ -315,6 +327,15 @@ void main() {
       expect(find.byKey(const Key('app-update-handed-over')), findsOneWidget);
     });
 
+    testWidgets('no room on the phone is not the server either', (
+      tester,
+    ) async {
+      await open(tester, _Line([_Try(0, _End.noRoom)]));
+
+      expect(find.textContaining('Не удалось сохранить'), findsOneWidget);
+      expect(find.textContaining('ервер'), findsNothing);
+    });
+
     testWidgets('a server that was never reached is told as one', (
       tester,
     ) async {
@@ -347,7 +368,7 @@ void main() {
 }
 
 /// How one try to download ends.
-enum _End { whole, broken, timeout, signedOut, nonsense }
+enum _End { whole, broken, timeout, signedOut, nonsense, noRoom }
 
 final class _Try {
   const _Try(this.bytes, [this.end = _End.broken]);
@@ -407,6 +428,7 @@ final class _Line implements FinanceEntryRepositoryClient {
       _End.timeout => FinanceEntryFailureKind.timeout,
       _End.signedOut => FinanceEntryFailureKind.unauthenticated,
       _End.nonsense => FinanceEntryFailureKind.malformedResponse,
+      _End.noRoom => FinanceEntryFailureKind.localStorage,
     };
     return kind == null
         ? const FinanceEntrySuccess<void>(

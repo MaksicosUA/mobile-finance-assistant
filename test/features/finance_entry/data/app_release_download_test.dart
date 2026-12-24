@@ -191,6 +191,17 @@ void main() {
     });
   }
 
+  test('a file that cannot be written is not the fault of the line', () async {
+    part = File('${folder.path}/not there/0.1.9.140.apk.part');
+
+    final result = await download(whole);
+
+    expect(
+      (result as FinanceEntryFailureResult<void>).failure.kind,
+      FinanceEntryFailureKind.localStorage,
+    );
+  });
+
   test('an ended session is told as one and keeps the part', () async {
     part.writeAsBytesSync(package.sublist(0, 10));
 
