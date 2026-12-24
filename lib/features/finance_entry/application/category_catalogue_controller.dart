@@ -73,6 +73,22 @@ class CategoryCatalogueController extends Notifier<CategoryCatalogueState> {
     }
   }
 
+  /// Offers a category the server has just accepted, without reading the
+  /// whole list again.
+  void add(FinanceCategory category) {
+    final current = state;
+    if (current is! CategoryCatalogueReady) return;
+    state = CategoryCatalogueReady(
+      FinanceCategoryList(
+        categories: [
+          for (final known in current.catalogue.categories)
+            if (known.categoryId != category.categoryId) known,
+          category,
+        ],
+      ),
+    );
+  }
+
   /// The categories offered for one direction, empty when none are loaded.
   List<FinanceCategory> forDirection(FinanceOperationType direction) {
     final current = state;

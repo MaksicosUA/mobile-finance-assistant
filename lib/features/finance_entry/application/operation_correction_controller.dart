@@ -58,6 +58,7 @@ final class OperationCorrectionEditing extends OperationCorrectionState {
   final List<FinanceIssue> issues;
 
   OperationCorrectionEditing copyWith({
+    List<FinanceCategory>? categories,
     FinanceOperationType? type,
     String? amount,
     DateTime? occurredOn,
@@ -70,7 +71,7 @@ final class OperationCorrectionEditing extends OperationCorrectionState {
   }) {
     return OperationCorrectionEditing(
       account: account,
-      categories: categories,
+      categories: categories ?? this.categories,
       type: type ?? this.type,
       amount: amount ?? this.amount,
       occurredOn: occurredOn ?? this.occurredOn,
@@ -161,6 +162,21 @@ class OperationCorrectionController extends Notifier<OperationCorrectionState> {
       (current) => categoryId == null
           ? current.copyWith(clearCategory: true)
           : current.copyWith(categoryId: categoryId),
+    );
+  }
+
+  /// Puts the operation under a category that was just created, or found by
+  /// its name, and offers it in the list.
+  void useCategory(FinanceCategory category) {
+    _edit(
+      (current) => current.copyWith(
+        categories: [
+          for (final known in current.categories)
+            if (known.categoryId != category.categoryId) known,
+          category,
+        ],
+        categoryId: category.categoryId,
+      ),
     );
   }
 

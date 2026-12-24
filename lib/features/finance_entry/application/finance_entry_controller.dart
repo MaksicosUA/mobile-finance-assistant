@@ -590,6 +590,7 @@ class FinanceEntryController extends Notifier<FinanceEntryState> {
         amount: draft.amount,
         occurredOn: _parseDate(draft.occurredOn),
         category: draft.category,
+        categoryId: draft.categoryId,
         merchant: draft.merchant,
       ),
       latestOperationDate: current.latestOperationDate,

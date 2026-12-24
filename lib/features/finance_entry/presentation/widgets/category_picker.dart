@@ -34,8 +34,9 @@ String categoryLabel(AppLocalizations l10n, FinanceCategory category) {
 
 /// The value the picker currently holds.
 ///
-/// Free text stays reachable so a missing catalogue, or a category nobody has
-/// created yet, never blocks recording money.
+/// Free text is what is left when the catalogue cannot be read or a category
+/// cannot be created: neither may block recording money. It is a caption, not
+/// a category, so the list itself offers creating one (issue 0015).
 sealed class CategoryChoice {
   const CategoryChoice();
 }
@@ -54,8 +55,8 @@ final class CategoryFreeText extends CategoryChoice {
   const CategoryFreeText();
 }
 
-/// Picks a category for one direction, falling back to free text.
-class CategoryPicker extends StatelessWidget {
+/// Picks a category for one direction, or opens the creation of one.
+class CategoryPicker extends StatefulWidget {
   const CategoryPicker({
     required this.categories,
     required this.choice,
@@ -81,9 +82,19 @@ class CategoryPicker extends StatelessWidget {
   final VoidCallback? onCreate;
 
   @override
+  State<CategoryPicker> createState() => _CategoryPickerState();
+}
+
+class _CategoryPickerState extends State<CategoryPicker> {
+  /// The list keeps the item that was tapped, and creating is not a choice.
+  /// Counting up rebuilds the field with what is really chosen.
+  int _fieldGeneration = 0;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    if (catalogueUnavailable) {
+    final CategoryPicker(:categories, :choice, :enabled, :onCreate) = widget;
+    if (widget.catalogueUnavailable) {
       return _freeTextField(
         l10n,
         helper: l10n.categoryPickerUnavailable,
@@ -107,30 +118,42 @@ class CategoryPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        DropdownButtonFormField<String?>(
-          key: const Key('operation-category-picker'),
-          initialValue: selectedId,
-          isExpanded: true,
-          decoration: InputDecoration(labelText: l10n.categoryField),
-          onChanged: enabled ? (value) => onChanged(_choiceFor(value)) : null,
-          items: [
-            DropdownMenuItem<String?>(
-              value: null,
-              child: Text(l10n.categoryPickerNone),
-            ),
-            for (final category in categories)
+        KeyedSubtree(
+          key: ValueKey(_fieldGeneration),
+          child: DropdownButtonFormField<String?>(
+            key: const Key('operation-category-picker'),
+            initialValue: selectedId,
+            isExpanded: true,
+            decoration: InputDecoration(labelText: l10n.categoryField),
+            onChanged: enabled ? _onSelected : null,
+            items: [
               DropdownMenuItem<String?>(
-                value: category.categoryId,
-                child: Text(
-                  categoryLabel(l10n, category),
-                  overflow: TextOverflow.ellipsis,
-                ),
+                value: null,
+                child: Text(l10n.categoryPickerNone),
               ),
-            DropdownMenuItem<String?>(
-              value: _freeTextValue,
-              child: Text(l10n.categoryPickerOther),
-            ),
-          ],
+              for (final category in categories)
+                DropdownMenuItem<String?>(
+                  value: category.categoryId,
+                  child: Text(
+                    categoryLabel(l10n, category),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              if (choice is CategoryFreeText)
+                DropdownMenuItem<String?>(
+                  value: _freeTextValue,
+                  child: Text(l10n.categoryPickerOther),
+                ),
+              if (onCreate != null)
+                DropdownMenuItem<String?>(
+                  value: _createValue,
+                  child: Text(
+                    l10n.categoryPickerCreate,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+            ],
+          ),
         ),
         if (choice is CategoryFreeText) ...[
           const SizedBox(height: 8),
@@ -144,6 +167,15 @@ class CategoryPicker extends StatelessWidget {
     );
   }
 
+  void _onSelected(String? value) {
+    if (value == _createValue) {
+      setState(() => _fieldGeneration += 1);
+      widget.onCreate?.call();
+      return;
+    }
+    widget.onChanged(_choiceFor(value));
+  }
+
   Widget _freeTextField(
     AppLocalizations l10n, {
     required String? helper,
@@ -151,13 +183,13 @@ class CategoryPicker extends StatelessWidget {
   }) {
     return TextFormField(
       key: key,
-      controller: freeTextController,
-      enabled: enabled,
+      controller: widget.freeTextController,
+      enabled: widget.enabled,
       maxLength: 100,
       textCapitalization: TextCapitalization.sentences,
       textInputAction: TextInputAction.done,
       decoration: InputDecoration(
-        labelText: catalogueUnavailable
+        labelText: widget.catalogueUnavailable
             ? l10n.categoryField
             : l10n.categoryPickerOtherLabel,
         helperText: helper,
@@ -170,12 +202,13 @@ class CategoryPicker extends StatelessWidget {
   CategoryChoice _choiceFor(String? value) {
     if (value == null) return const CategoryUnset();
     if (value == _freeTextValue) return const CategoryFreeText();
-    for (final category in categories) {
+    for (final category in widget.categories) {
       if (category.categoryId == value) return CategoryFromCatalogue(category);
     }
     return const CategoryUnset();
   }
 }
 
-// Not a UUID, so it can never collide with a real category identifier.
+// Not UUIDs, so they can never collide with a real category identifier.
 const String _freeTextValue = 'free-text';
+const String _createValue = 'create';

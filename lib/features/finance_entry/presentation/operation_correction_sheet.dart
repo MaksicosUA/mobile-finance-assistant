@@ -6,6 +6,7 @@ import '../application/operation_correction_controller.dart';
 import '../domain/finance_entry_models.dart';
 import '../domain/finance_entry_result.dart';
 import 'widgets/category_picker.dart';
+import 'widgets/create_category_sheet.dart';
 
 /// Correcting one confirmed operation (ADR 0023).
 ///
@@ -192,10 +193,10 @@ class _OperationCorrectionSheetState
             freeTextController: _freeText,
             enabled: enabled,
             catalogueUnavailable: state.categories.isEmpty,
+            onCreate: () => _createCategory(state.type, controller),
             onChanged: (choice) => controller.editCategory(
               // Free text is not offered here: a correction exists to put an
-              // operation under a real category, and inventing one is the
-              // catalogue's own screen (ADR 0020).
+              // operation under a real category (ADR 0020).
               choice is CategoryFromCatalogue
                   ? choice.category.categoryId
                   : null,
@@ -227,6 +228,19 @@ class _OperationCorrectionSheetState
         ],
       ),
     );
+  }
+
+  Future<void> _createCategory(
+    FinanceOperationType direction,
+    OperationCorrectionController controller,
+  ) async {
+    final made = await showCreateCategorySheet(
+      context,
+      direction: direction,
+      offersCaption: false,
+    );
+    if (!mounted || made is! CreatedCategory) return;
+    controller.useCategory(made.category);
   }
 
   Future<void> _pickDate(

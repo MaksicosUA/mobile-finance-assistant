@@ -89,6 +89,20 @@ void main() {
       },
     );
 
+    test('С-18 a word of the phone\'s language is read in that language', () {
+      // "Rente" is a pension, and also begins like the English "rent".
+      final pension = suggested('Rente', language: 'de');
+      expect(pension, contains('stipendium'));
+      expect(pension, isNot(contains('miete')));
+      expect(pension, isNot(contains('tenant')));
+      expect(suggested('Rent', language: 'en'), contains('tenant'));
+    });
+
+    test('С-18 paint is not beauty in any language', () {
+      expect(suggested('Краски'), ['краск']);
+      expect(suggested('Краса', language: 'uk'), contains('манікюр'));
+    });
+
     test('a name with nothing in it brings nothing', () {
       expect(suggested(''), isEmpty);
       expect(suggested('  — 7 '), isEmpty);
