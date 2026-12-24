@@ -174,7 +174,10 @@ Future<void> _openApp(WidgetTester tester, AppUpdateInstaller installer) async {
       child: const FinanceApp(),
     ),
   );
-  await tester.pumpAndSettle();
+  // The synthetic Home answers after 350 ms, and its timer must not outlive the
+  // test.
+  await tester.pump(const Duration(seconds: 1));
+  await tester.pump();
 }
 
 final class _SignedOutAuth extends AuthController {
