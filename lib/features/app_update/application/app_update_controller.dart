@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/app_version.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../finance_entry/application/finance_entry_controller.dart';
+import '../../finance_entry/data/download_pieces.dart';
 import '../../finance_entry/data/finance_entry_repository.dart';
 import '../../finance_entry/domain/finance_entry_models.dart';
 import '../../finance_entry/domain/finance_entry_result.dart';
@@ -167,7 +168,7 @@ class AppUpdateController extends Notifier<AppUpdateState> {
       if (!ref.mounted) return;
       final package = File('${directory.path}/${release.versionName}.apk');
       final part = File('${package.path}.part');
-      _showReceived(release, _lengthOf(part));
+      _showReceived(release, receivedBytes(part));
 
       if (!await _isPublished(package, release)) {
         if (!ref.mounted) return;
@@ -180,7 +181,7 @@ class AppUpdateController extends Notifier<AppUpdateState> {
         if (!await _isPublished(part, release)) {
           // What does not match what was published is deleted rather than
           // offered: the installer would only refuse it after another dialog.
-          _discard(part);
+          discardDownload(part);
           if (ref.mounted) {
             state = AppUpdateFailed(
               AppUpdateFailureReason.corruptedDownload,
@@ -203,6 +204,14 @@ class AppUpdateController extends Notifier<AppUpdateState> {
           release: release,
         );
       }
+    } on FileSystemException {
+      // The pieces are here and could not be put together.
+      if (ref.mounted) {
+        state = AppUpdateFailed(
+          AppUpdateFailureReason.storageUnavailable,
+          release: release,
+        );
+      }
     } on Object {
       if (ref.mounted) {
         state = AppUpdateFailed(
@@ -217,16 +226,18 @@ class AppUpdateController extends Notifier<AppUpdateState> {
 
   /// Fills [part] until it is as long as the release, or says why it is not.
   Future<AppUpdateFailed?> _bring(AppRelease release, File part) async {
-    if (_lengthOf(part) > release.sizeBytes) _discard(part);
+    if (receivedBytes(part) > release.sizeBytes) discardDownload(part);
+    // Pieces that lie next to each other may be all that is needed.
+    joinPieces(part);
     var silent = 0;
     while (_lengthOf(part) < release.sizeBytes) {
-      final before = _lengthOf(part);
+      final before = receivedBytes(part);
       final result = await _repository.downloadAppRelease(
         savePath: part.path,
         onProgress: (received, _) => _showReceived(release, received),
       );
       if (result is! FinanceEntryFailureResult<void>) return null;
-      final received = _lengthOf(part);
+      final received = receivedBytes(part);
       final reason = _reasonFor(result.failure);
       silent = received > before ? 0 : silent + 1;
       if (reason != AppUpdateFailureReason.unreachable ||
@@ -274,21 +285,9 @@ class AppUpdateController extends Notifier<AppUpdateState> {
         : const AppUpdateUpToDate();
   }
 
-  /// Removes a download that will not be installed.
-  ///
-  /// Synchronous on purpose: unlinking one file is a syscall, and leaving an
-  /// await on the failure path meant the state after it could be observed
-  /// before it was reached.
-  static void _discard(File package) {
-    try {
-      if (package.existsSync()) package.deleteSync();
-    } on Object {
-      return;
-    }
-  }
-
   static AppUpdateFailureReason _reasonFor(FinanceEntryFailure failure) {
     if (failure.kind == FinanceEntryFailureKind.unauthenticated ||
+        failure.kind == FinanceEntryFailureKind.unauthorized ||
         failure.kind == FinanceEntryFailureKind.sessionChanged) {
       return AppUpdateFailureReason.authenticationRequired;
     }

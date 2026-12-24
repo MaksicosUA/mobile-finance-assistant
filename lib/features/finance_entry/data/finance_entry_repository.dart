@@ -497,13 +497,27 @@ final class FinanceEntryRepository implements FinanceEntryRepositoryClient {
     required String savePath,
     required void Function(int received, int total) onProgress,
   }) {
-    return _authorized(
-      (accessToken) => _api.downloadAppRelease(
+    return _authorized((accessToken) async {
+      final result = await _api.downloadAppRelease(
         accessToken: accessToken,
         savePath: savePath,
         onProgress: onProgress,
-      ),
-    );
+      );
+      // A download names a refused key `unauthenticated`, which elsewhere means
+      // that there is no session at all. There is one here, so it is renewed
+      // like for any other request, and the download goes on (issue 0018).
+      return switch (result) {
+        FinanceEntryFailureResult(:final failure)
+            when failure.kind == FinanceEntryFailureKind.unauthenticated =>
+          FinanceEntryFailureResult<void>(
+            FinanceEntryFailure(
+              kind: FinanceEntryFailureKind.unauthorized,
+              requestId: failure.requestId,
+            ),
+          ),
+        _ => result,
+      };
+    });
   }
 
   @override

@@ -6,7 +6,7 @@ import 'package:dio/dio.dart';
 
 import '../domain/finance_entry_models.dart';
 import '../domain/finance_entry_result.dart';
-import 'resumable_download.dart';
+import 'parallel_download.dart';
 
 typedef FinanceRequestIdFactory = String Function();
 
@@ -882,7 +882,7 @@ final class FinanceEntryApi implements FinanceEntryApiClient {
       );
     }
     try {
-      await continueDownload(
+      await downloadInParts(
         _dio,
         _baseUri.resolve('/api/v1/app/download'),
         savePath: savePath,
