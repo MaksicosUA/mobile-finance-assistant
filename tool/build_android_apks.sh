@@ -159,8 +159,14 @@ if [[ -z ${MFA_ANDROID_KEY_PROPERTIES:-} ]]; then
   echo "They are kept outside every repository and never committed." >&2
   exit 64
 fi
+# Phones only: code for an emulator's processor was a third of the package.
+# The debug data stays here, because without it an error from a phone cannot be
+# read, and a phone has no use for it.
+symbols_dir="$output_dir/symbols/$build_name"
 "$flutter_bin" build apk \
   --release \
+  --target-platform=android-arm,android-arm64 \
+  "--split-debug-info=$symbols_dir" \
   "--build-name=$build_name" \
   "--build-number=$build_number" \
   "--dart-define=APP_VERSION=$build_name" \
@@ -227,5 +233,9 @@ if ! $network_only; then
 fi
 if ! $fixture_only; then
   echo "Authenticated network APK: $network_apk"
+  echo "Debug data, to keep: $symbols_dir"
+  # Told, not enforced: publishing is where the limit stops a package.
+  python3 tool/check_apk_size.py "$network_apk" ||
+    echo "This package will not be published as it is." >&2
 fi
 echo "Android version: $build_name ($build_number), revision $revision"
