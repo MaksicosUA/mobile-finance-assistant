@@ -79,6 +79,15 @@ android {
     }
 }
 
+// Flutter's own code is built for phones only (tool/build_android_apks.sh), but
+// a plugin brings its libraries ready-made for every processor. Left in, they
+// let the app install on a device it has no engine for, and fail there.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll("lib/x86/**", "lib/x86_64/**")
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
