@@ -1804,6 +1804,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get appUpdateContinueAction => 'Продовжити';
 
   @override
+  String get appUpdateFailedStorage =>
+      'Не вдалося зберегти оновлення на телефоні. Перевірте, чи вистачає місця.';
+
+  @override
   String get appUpdateFailedServer =>
       'Сервер не зміг відповісти про оновлення.';
 

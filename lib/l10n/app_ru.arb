@@ -1607,6 +1607,10 @@
   "@appUpdateContinueAction": {
     "description": "In-app update, a broken download (issue 0017)."
   },
+  "appUpdateFailedStorage": "Не удалось сохранить обновление на телефоне. Проверьте, хватает ли места.",
+  "@appUpdateFailedStorage": {
+    "description": "In-app update, the file could not be kept (issue 0017)."
+  },
   "appUpdateFailedServer": "Сервер не смог ответить про обновления.",
   "@appUpdateFailedServer": {
     "description": "In-app update (ADR 0026)."

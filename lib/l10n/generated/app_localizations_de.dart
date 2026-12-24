@@ -1824,6 +1824,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get appUpdateContinueAction => 'Fortsetzen';
 
   @override
+  String get appUpdateFailedStorage =>
+      'Das Update konnte nicht auf dem Handy gespeichert werden. Prüf, ob genug Platz frei ist.';
+
+  @override
   String get appUpdateFailedServer =>
       'Der Server konnte keine Auskunft zu Updates geben.';
 

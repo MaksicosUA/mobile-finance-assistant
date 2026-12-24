@@ -171,7 +171,6 @@ class AppUpdateController extends Notifier<AppUpdateState> {
 
       if (!await _isPublished(package, release)) {
         if (!ref.mounted) return;
-        _discard(package);
         final failed = await _bring(release, part);
         if (!ref.mounted) return;
         if (failed != null) {
@@ -190,6 +189,7 @@ class AppUpdateController extends Notifier<AppUpdateState> {
           }
           return;
         }
+        // Takes the place of a package that did not match, if there was one.
         part.renameSync(package.path);
       }
       if (!ref.mounted) return;
@@ -295,6 +295,8 @@ class AppUpdateController extends Notifier<AppUpdateState> {
     return switch (failure.kind) {
       FinanceEntryFailureKind.offline ||
       FinanceEntryFailureKind.timeout => AppUpdateFailureReason.unreachable,
+      FinanceEntryFailureKind.localStorage =>
+        AppUpdateFailureReason.storageUnavailable,
       _ => AppUpdateFailureReason.serverUnavailable,
     };
   }

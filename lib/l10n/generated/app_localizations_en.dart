@@ -1804,6 +1804,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appUpdateContinueAction => 'Continue';
 
   @override
+  String get appUpdateFailedStorage =>
+      'The update could not be saved on the phone. Check that there is enough room.';
+
+  @override
   String get appUpdateFailedServer =>
       'The server could not answer about updates.';
 

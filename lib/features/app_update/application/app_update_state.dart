@@ -77,6 +77,9 @@ enum AppUpdateFailureReason {
   /// The server answered, but not with a usable release.
   serverUnavailable,
 
+  /// The phone could not keep the file, most often for want of room.
+  storageUnavailable,
+
   /// The download arrived and did not match the published digest.
   corruptedDownload,
 

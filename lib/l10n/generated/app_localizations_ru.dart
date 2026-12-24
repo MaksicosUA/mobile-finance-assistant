@@ -1802,6 +1802,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateContinueAction => 'Продолжить';
 
   @override
+  String get appUpdateFailedStorage =>
+      'Не удалось сохранить обновление на телефоне. Проверьте, хватает ли места.';
+
+  @override
   String get appUpdateFailedServer => 'Сервер не смог ответить про обновления.';
 
   @override

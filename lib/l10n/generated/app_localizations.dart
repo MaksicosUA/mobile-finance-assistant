@@ -3209,6 +3209,12 @@ abstract class AppLocalizations {
   /// **'Продолжить'**
   String get appUpdateContinueAction;
 
+  /// In-app update, the file could not be kept (issue 0017).
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить обновление на телефоне. Проверьте, хватает ли места.'**
+  String get appUpdateFailedStorage;
+
   /// In-app update (ADR 0026).
   ///
   /// In ru, this message translates to:

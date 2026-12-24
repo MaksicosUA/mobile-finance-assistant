@@ -186,6 +186,8 @@ class _Status extends ConsumerWidget {
                               _megabytes(release?.sizeBytes ?? 0),
                             ),
                           ),
+                        AppUpdateFailureReason.storageUnavailable =>
+                          l10n.appUpdateFailedStorage,
                         AppUpdateFailureReason.serverUnavailable =>
                           l10n.appUpdateFailedServer,
                         AppUpdateFailureReason.corruptedDownload =>

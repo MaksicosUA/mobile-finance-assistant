@@ -516,6 +516,7 @@
   "appUpdateFailedUnreachable": "The server is unavailable. Try later.",
   "appUpdateFailedInterrupted": "The connection broke: {received} of {total} downloaded. What has arrived is kept, so it will not start over.",
   "appUpdateContinueAction": "Continue",
+  "appUpdateFailedStorage": "The update could not be saved on the phone. Check that there is enough room.",
   "appUpdateFailedServer": "The server could not answer about updates.",
   "appUpdateFailedCorrupted": "The downloaded file was damaged and has been deleted. Try again.",
   "appUpdateFailedInstaller": "Could not open the Android installer.",
