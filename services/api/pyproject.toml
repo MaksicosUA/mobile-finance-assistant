@@ -16,7 +16,9 @@ dependencies = [
   "pydantic==2.13.4",
   "PyJWT==2.15.1",
   "SQLAlchemy[asyncio]==2.0.51",
-  "tzdata==2026.3",
+  # 2026e, the release package:timezone carries in the app: the rules are compared
+  # with the Python ones, and one place must not follow two calendars.
+  "tzdata==2026.5",
   "uvicorn==0.51.0",
 ]
 
