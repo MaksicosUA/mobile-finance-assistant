@@ -13,6 +13,7 @@ import '../../auth/application/auth_controller.dart';
 import '../../home/domain/home_snapshot.dart';
 import '../../home/presentation/money_formatter.dart';
 import '../application/category_catalogue_controller.dart';
+import '../application/category_learning_controller.dart';
 import '../application/finance_entry_controller.dart';
 import '../application/text_entry_controller.dart';
 import '../domain/finance_entry_models.dart';
@@ -22,7 +23,9 @@ import '../../voice_entry/application/voice_entry_controller.dart';
 import '../../voice_entry/application/waiting_phrases_controller.dart';
 import '../../voice_entry/domain/waiting_phrase.dart';
 import '../../wallets/presentation/currency_sheet.dart';
+import 'widgets/category_learning_card.dart';
 import 'widgets/category_picker.dart';
+import 'widgets/create_category_sheet.dart';
 
 class FinanceEntryPage extends ConsumerStatefulWidget {
   const FinanceEntryPage({
@@ -522,6 +525,9 @@ class _OperationFormState extends ConsumerState<_OperationForm> {
   /// the category all over again.
   OperationProposal? _proposal;
 
+  /// The words [_proposal] was read from. The field may have moved on.
+  String? _sentenceRead;
+
   /// The sentence did not say which way the money went and the person has not
   /// either. Until they do nothing is selected and the form does not go on:
   /// letting the default stand is how a gift arrived as spending.
@@ -552,11 +558,29 @@ class _OperationFormState extends ConsumerState<_OperationForm> {
       ..addListener(_releasePhraseWhenEmptied);
     _type = input.type;
     _occurredOn = input.occurredOn;
-    if ((input.category ?? '').isNotEmpty && input.categoryId == null) {
+    // Back from the review: the category that was chosen is still chosen. Its
+    // identifier is what counts, the list shows it by its own label.
+    if (input.categoryId case final categoryId?) {
+      _categoryChoice = CategoryFromCatalogue(
+        FinanceCategory(
+          categoryId: categoryId,
+          name: input.category ?? '',
+          direction: input.type,
+          systemKey: null,
+        ),
+      );
+      _categoryFilledBySentence = ref
+          .read(categoryLearningControllerProvider.notifier)
+          .wasFoundBySentence(categoryId);
+    } else if ((input.category ?? '').isNotEmpty) {
       _categoryChoice = const CategoryFreeText();
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      // An empty form is a new entry, so the last sentence is not about it.
+      if (input.amount.isEmpty) {
+        ref.read(categoryLearningControllerProvider.notifier).begin();
+      }
       ref.read(categoryCatalogueProvider.notifier).load();
       // Spoken on Home: the words are already here, so they are read at once
       // and no keyboard comes up over the card they fill (ADR 0031). Taken,
@@ -683,6 +707,7 @@ class _OperationFormState extends ConsumerState<_OperationForm> {
     final amountBefore = _amountController.text;
     setState(() {
       _proposal = proposal;
+      _sentenceRead = _sentenceController.text;
       _walletChosenBySentence = wallet;
       _directionUnanswered = proposal.gaps.contains(
         OperationParseGap.directionNotClear,
@@ -740,6 +765,26 @@ class _OperationFormState extends ConsumerState<_OperationForm> {
       _categoryChoice = const CategoryUnset();
       _categoryFilledBySentence = false;
     }
+  }
+
+  Future<void> _createCategory() async {
+    final made = await showCreateCategorySheet(
+      context,
+      direction: _type,
+      offersCaption: true,
+    );
+    if (!mounted || made == null) return;
+    setState(() {
+      _categoryFilledBySentence = false;
+      switch (made) {
+        case CreatedCategory(:final category):
+          _categoryChoice = CategoryFromCatalogue(category);
+          _categoryController.clear();
+        case CategoryCaption(:final text):
+          _categoryChoice = const CategoryFreeText();
+          _categoryController.text = text;
+      }
+    });
   }
 
   /// Sets the direction, whether by answering the question or by the switch.
@@ -940,6 +985,7 @@ class _OperationFormState extends ConsumerState<_OperationForm> {
             catalogueUnavailable:
                 ref.watch(categoryCatalogueProvider)
                     is CategoryCatalogueUnavailable,
+            onCreate: () => unawaited(_createCategory()),
             onChanged: (choice) => setState(() {
               _categoryChoice = choice;
               // Chosen deliberately, so a later sentence that matches nothing
@@ -1002,6 +1048,13 @@ class _OperationFormState extends ConsumerState<_OperationForm> {
     setState(() => _validateContinuously = true);
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final choice = _categoryChoice;
+    ref
+        .read(categoryLearningControllerProvider.notifier)
+        .consider(
+          sentence: _sentenceRead,
+          category: choice is CategoryFromCatalogue ? choice.category : null,
+          chosenByHand: !_categoryFilledBySentence,
+        );
     widget.onSubmit(
       OperationEntryInput(
         type: _type,
@@ -1278,44 +1331,50 @@ class _AcceptedOperation extends StatelessWidget {
     return Semantics(
       container: true,
       liveRegion: true,
-      child: Card(
-        key: const Key('operation-accepted'),
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            children: [
-              Icon(
-                icon,
-                size: 56,
-                color: Theme.of(context).colorScheme.primary,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Card(
+            key: const Key('operation-accepted'),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                children: [
+                  Icon(
+                    icon,
+                    size: 56,
+                    color: Theme.of(context).colorScheme.primary,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    l10n.operationAcceptedTitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(description, textAlign: TextAlign.center),
+                  if (updating) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    const LinearProgressIndicator(),
+                  ],
+                  const SizedBox(height: AppSpacing.lg),
+                  FilledButton(
+                    key: const Key('operation-back-home'),
+                    onPressed: onBackHome,
+                    child: Text(l10n.backHome),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  OutlinedButton(
+                    key: const Key('operation-add-another'),
+                    onPressed: updating ? null : onAddAnother,
+                    child: Text(l10n.addAnotherOperationAction),
+                  ),
+                ],
               ),
-              const SizedBox(height: AppSpacing.md),
-              Text(
-                l10n.operationAcceptedTitle,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(description, textAlign: TextAlign.center),
-              if (updating) ...[
-                const SizedBox(height: AppSpacing.md),
-                const LinearProgressIndicator(),
-              ],
-              const SizedBox(height: AppSpacing.lg),
-              FilledButton(
-                key: const Key('operation-back-home'),
-                onPressed: onBackHome,
-                child: Text(l10n.backHome),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              OutlinedButton(
-                key: const Key('operation-add-another'),
-                onPressed: updating ? null : onAddAnother,
-                child: Text(l10n.addAnotherOperationAction),
-              ),
-            ],
+            ),
           ),
-        ),
+          const CategoryLearningCard(),
+        ],
       ),
     );
   }

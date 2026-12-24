@@ -2502,4 +2502,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get passwordChangeDone =>
       'Password changed. Other devices were signed out.';
+
+  @override
+  String get categoryPickerCreate => 'Create a category…';
+
+  @override
+  String get categoryCreateTitle => 'New category';
+
+  @override
+  String get categoryWordsTitle => 'Words to recognise it by';
+
+  @override
+  String get categoryWordsDescription =>
+      'If a sentence has one of these words, the operation goes here. Take off the ones you don\'t want.';
+
+  @override
+  String get categoryWordsSave => 'Add the selected ones';
+
+  @override
+  String categoryWordTaken(String word, String category) {
+    return '“$word” already leads to “$category” and stayed there.';
+  }
+
+  @override
+  String get categoryWordsNoRoom =>
+      'The category already has 32 words, there is no room for more.';
+
+  @override
+  String get categoryWordsNotSaved =>
+      'The category was created, but its words were not saved.';
+
+  @override
+  String categoryHiddenFound(String category) {
+    return '“$category” already exists but is hidden. Bring it back?';
+  }
+
+  @override
+  String get categoryCreateFailed =>
+      'The category could not be created. Try again, or label the operation with text.';
+
+  @override
+  String get categoryUseCaption => 'Label with text';
+
+  @override
+  String get categoryCreateDone => 'Done';
+
+  @override
+  String learnWordTitle(String category) {
+    return 'Remember a word for “$category”?';
+  }
+
+  @override
+  String get learnWordDescription =>
+      'Next time the category will be found by itself.';
+
+  @override
+  String get learnWordDecline => 'No, thanks';
+
+  @override
+  String learnWordSaved(String word, String category) {
+    return 'Remembered: “$word” leads to “$category”.';
+  }
+
+  @override
+  String get learnWordFailed =>
+      'The operation is recorded, but the word could not be remembered.';
 }

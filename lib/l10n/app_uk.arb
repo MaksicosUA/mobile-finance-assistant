@@ -673,5 +673,22 @@
   "credentialAuthentication": "Сеанс завершився. Увійдіть знову. Нічого не змінилося.",
   "passwordChangeTitle": "Зміна пароля",
   "passwordChangeIntro": "Після зміни на всіх інших пристроях буде виконано вихід, а тут ви залишитеся в акаунті. Код відновлення не зміниться.",
-  "passwordChangeDone": "Пароль змінено. На інших пристроях виконано вихід."
+  "passwordChangeDone": "Пароль змінено. На інших пристроях виконано вихід.",
+  "categoryPickerCreate": "Створити категорію…",
+  "categoryCreateTitle": "Нова категорія",
+  "categoryWordsTitle": "За якими словами впізнавати",
+  "categoryWordsDescription": "Якщо таке слово є у фразі, операція потрапить сюди. Зніміть зайві.",
+  "categoryWordsSave": "Додати позначені",
+  "categoryWordTaken": "Слово «{word}» уже веде до «{category}» і залишилося там.",
+  "categoryWordsNoRoom": "У категорії вже 32 слова, більше не вміщується.",
+  "categoryWordsNotSaved": "Категорію створено, але слова не збереглися.",
+  "categoryHiddenFound": "Категорія «{category}» вже є, але прихована. Повернути її?",
+  "categoryCreateFailed": "Категорію створити не вдалося. Можна повторити або підписати операцію текстом.",
+  "categoryUseCaption": "Підписати текстом",
+  "categoryCreateDone": "Готово",
+  "learnWordTitle": "Запам’ятати слово для «{category}»?",
+  "learnWordDescription": "Наступного разу категорія знайдеться сама.",
+  "learnWordDecline": "Не потрібно",
+  "learnWordSaved": "Запам’ятав: «{word}» веде до «{category}».",
+  "learnWordFailed": "Операцію записано, а слово запам’ятати не вдалося."
 }

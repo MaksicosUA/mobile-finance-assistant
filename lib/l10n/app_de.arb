@@ -673,5 +673,22 @@
   "credentialAuthentication": "Sitzung beendet. Melde dich neu an. Es wurde nichts geändert.",
   "passwordChangeTitle": "Passwort ändern",
   "passwordChangeIntro": "Nach der Änderung werden alle anderen Geräte abgemeldet, hier bleibst du angemeldet. Dein Wiederherstellungscode bleibt gleich.",
-  "passwordChangeDone": "Passwort geändert. Andere Geräte wurden abgemeldet."
+  "passwordChangeDone": "Passwort geändert. Andere Geräte wurden abgemeldet.",
+  "categoryPickerCreate": "Kategorie anlegen…",
+  "categoryCreateTitle": "Neue Kategorie",
+  "categoryWordsTitle": "Woran sie erkannt wird",
+  "categoryWordsDescription": "Kommt eines dieser Wörter im Satz vor, landet die Buchung hier. Entferne, was nicht passt.",
+  "categoryWordsSave": "Ausgewählte hinzufügen",
+  "categoryWordTaken": "„{word}“ führt schon zu „{category}“ und bleibt dort.",
+  "categoryWordsNoRoom": "Die Kategorie hat schon 32 Wörter, mehr passen nicht hinein.",
+  "categoryWordsNotSaved": "Die Kategorie ist angelegt, aber die Wörter wurden nicht gespeichert.",
+  "categoryHiddenFound": "„{category}“ gibt es schon, sie ist aber ausgeblendet. Wieder einblenden?",
+  "categoryCreateFailed": "Die Kategorie konnte nicht angelegt werden. Versuch es noch einmal oder beschrifte die Buchung mit Text.",
+  "categoryUseCaption": "Mit Text beschriften",
+  "categoryCreateDone": "Fertig",
+  "learnWordTitle": "Ein Wort für „{category}“ merken?",
+  "learnWordDescription": "Nächstes Mal wird die Kategorie von selbst gefunden.",
+  "learnWordDecline": "Nicht nötig",
+  "learnWordSaved": "Gemerkt: „{word}“ führt zu „{category}“.",
+  "learnWordFailed": "Die Buchung ist gespeichert, das Wort konnte aber nicht gemerkt werden."
 }

@@ -2131,5 +2131,99 @@
   "passwordChangeIntro": "После смены на всех других устройствах будет выполнен выход, а здесь вы останетесь в аккаунте. Код восстановления не изменится.",
   "@passwordChangeIntro": {"description": "Password recovery and change (ADR 0035)."},
   "passwordChangeDone": "Пароль изменён. На других устройствах выполнен выход.",
-  "@passwordChangeDone": {"description": "Password recovery and change (ADR 0035)."}
+  "@passwordChangeDone": {"description": "Password recovery and change (ADR 0035)."},
+  "categoryPickerCreate": "Создать категорию…",
+  "@categoryPickerCreate": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryCreateTitle": "Новая категория",
+  "@categoryCreateTitle": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryWordsTitle": "По каким словам узнавать",
+  "@categoryWordsTitle": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryWordsDescription": "Если такое слово есть во фразе, операция попадёт сюда. Снимите лишние.",
+  "@categoryWordsDescription": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryWordsSave": "Добавить отмеченные",
+  "@categoryWordsSave": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryWordTaken": "Слово «{word}» уже ведёт в «{category}» и осталось там.",
+  "@categoryWordTaken": {
+    "description": "Words that lead to a category (ADR 0038).",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryWordsNoRoom": "В категории уже 32 слова, больше не помещается.",
+  "@categoryWordsNoRoom": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryWordsNotSaved": "Категория создана, но слова не сохранились.",
+  "@categoryWordsNotSaved": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryHiddenFound": "Категория «{category}» уже есть, но скрыта. Вернуть её?",
+  "@categoryHiddenFound": {
+    "description": "Words that lead to a category (ADR 0038).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryCreateFailed": "Категорию создать не удалось. Можно повторить или подписать операцию текстом.",
+  "@categoryCreateFailed": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryUseCaption": "Подписать текстом",
+  "@categoryUseCaption": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "categoryCreateDone": "Готово",
+  "@categoryCreateDone": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "learnWordTitle": "Запомнить слово для «{category}»?",
+  "@learnWordTitle": {
+    "description": "Words that lead to a category (ADR 0038).",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "learnWordDescription": "В следующий раз категория найдётся сама.",
+  "@learnWordDescription": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "learnWordDecline": "Не нужно",
+  "@learnWordDecline": {
+    "description": "Words that lead to a category (ADR 0038)."
+  },
+  "learnWordSaved": "Запомнил: «{word}» ведёт в «{category}».",
+  "@learnWordSaved": {
+    "description": "Words that lead to a category (ADR 0038).",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "learnWordFailed": "Операция записана, а слово запомнить не удалось.",
+  "@learnWordFailed": {
+    "description": "Words that lead to a category (ADR 0038)."
+  }
 }

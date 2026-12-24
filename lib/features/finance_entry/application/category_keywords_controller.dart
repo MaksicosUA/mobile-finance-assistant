@@ -5,6 +5,7 @@ import '../../auth/application/auth_controller.dart';
 import '../data/finance_entry_repository.dart';
 import '../domain/finance_entry_models.dart';
 import '../domain/finance_entry_result.dart';
+import 'category_words_writer.dart';
 import 'finance_entry_controller.dart';
 
 final categoryKeywordsControllerProvider =
@@ -28,12 +29,21 @@ final class CategoryKeywordsReady extends CategoryKeywordsState {
     required List<String> keywords,
     this.isSubmitting = false,
     this.failure,
+    this.taken = const [],
+    this.withoutRoom = false,
   }) : keywords = List<String>.unmodifiable(keywords);
 
   final String categoryId;
   final List<String> keywords;
   final bool isSubmitting;
   final FinanceEntryFailure? failure;
+
+  /// Words just offered that lead to another category and stayed there. Like
+  /// [withoutRoom], this is about the last write, so a copy does not carry it.
+  final List<TakenCategoryWord> taken;
+
+  /// Some of the words just offered did not fit.
+  final bool withoutRoom;
 
   CategoryKeywordsReady copyWith({
     List<String>? keywords,
@@ -134,6 +144,32 @@ class CategoryKeywordsController extends Notifier<CategoryKeywordsState> {
       for (final existing in current.keywords)
         if (existing != keyword) existing,
     ]);
+  }
+
+  /// Stores the suggested words that were left selected (ADR 0038).
+  Future<void> addAll(List<String> words) async {
+    final current = state;
+    if (current is! CategoryKeywordsReady || _requestInFlight) return;
+    final requestGeneration = _beginRequest();
+    state = current.copyWith(isSubmitting: true, clearFailure: true);
+    final outcome = await addCategoryWords(
+      _repository,
+      categoryId: current.categoryId,
+      words: words,
+    );
+    if (!_isCurrentRequest(requestGeneration)) return;
+    final failure = outcome.failure;
+    state = failure == null
+        ? CategoryKeywordsReady(
+            categoryId: current.categoryId,
+            keywords: outcome.keywords,
+            taken: outcome.taken,
+            withoutRoom: outcome.withoutRoom.isNotEmpty,
+          )
+        : _requiresAuthentication(failure)
+        ? const CategoryKeywordsAuthenticationRequired()
+        : current.copyWith(isSubmitting: false, failure: failure);
+    _endRequest(requestGeneration);
   }
 
   Future<void> _replace(

@@ -2526,4 +2526,69 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get passwordChangeDone =>
       'Passwort geändert. Andere Geräte wurden abgemeldet.';
+
+  @override
+  String get categoryPickerCreate => 'Kategorie anlegen…';
+
+  @override
+  String get categoryCreateTitle => 'Neue Kategorie';
+
+  @override
+  String get categoryWordsTitle => 'Woran sie erkannt wird';
+
+  @override
+  String get categoryWordsDescription =>
+      'Kommt eines dieser Wörter im Satz vor, landet die Buchung hier. Entferne, was nicht passt.';
+
+  @override
+  String get categoryWordsSave => 'Ausgewählte hinzufügen';
+
+  @override
+  String categoryWordTaken(String word, String category) {
+    return '„$word“ führt schon zu „$category“ und bleibt dort.';
+  }
+
+  @override
+  String get categoryWordsNoRoom =>
+      'Die Kategorie hat schon 32 Wörter, mehr passen nicht hinein.';
+
+  @override
+  String get categoryWordsNotSaved =>
+      'Die Kategorie ist angelegt, aber die Wörter wurden nicht gespeichert.';
+
+  @override
+  String categoryHiddenFound(String category) {
+    return '„$category“ gibt es schon, sie ist aber ausgeblendet. Wieder einblenden?';
+  }
+
+  @override
+  String get categoryCreateFailed =>
+      'Die Kategorie konnte nicht angelegt werden. Versuch es noch einmal oder beschrifte die Buchung mit Text.';
+
+  @override
+  String get categoryUseCaption => 'Mit Text beschriften';
+
+  @override
+  String get categoryCreateDone => 'Fertig';
+
+  @override
+  String learnWordTitle(String category) {
+    return 'Ein Wort für „$category“ merken?';
+  }
+
+  @override
+  String get learnWordDescription =>
+      'Nächstes Mal wird die Kategorie von selbst gefunden.';
+
+  @override
+  String get learnWordDecline => 'Nicht nötig';
+
+  @override
+  String learnWordSaved(String word, String category) {
+    return 'Gemerkt: „$word“ führt zu „$category“.';
+  }
+
+  @override
+  String get learnWordFailed =>
+      'Die Buchung ist gespeichert, das Wort konnte aber nicht gemerkt werden.';
 }

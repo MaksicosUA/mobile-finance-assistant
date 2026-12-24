@@ -1,0 +1,2192 @@
+{
+ "about": "What the app suggests for a category, in every language, and the sentences it must catch. Read by test/features/finance_entry/domain/category_words_test.dart (the app holds the same words) and by services/api/tests/test_category_words_fixture.py (the parser really reaches them).",
+ "topics": [
+  {
+   "id": "car",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "авто",
+     "машин",
+     "бензин",
+     "топлив",
+     "заправ",
+     "шиномонтаж",
+     "парков",
+     "дизел",
+     "техосмотр"
+    ],
+    "uk": [
+     "авто",
+     "машин",
+     "бензин",
+     "пальн",
+     "заправ",
+     "шиномонтаж",
+     "паркув",
+     "дизел",
+     "техогляд"
+    ],
+    "en": [
+     "fuel",
+     "petrol",
+     "gasoline",
+     "diesel",
+     "parking",
+     "tyre",
+     "carwash",
+     "mechanic"
+    ],
+    "de": [
+     "auto",
+     "benzin",
+     "diesel",
+     "tanken",
+     "getankt",
+     "tankstelle",
+     "parken",
+     "parkplatz",
+     "werkstatt",
+     "reifen"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "заправился на 50",
+     "купил бензин 40",
+     "парковка 3 евро",
+     "автомойка 10"
+    ],
+    "uk": [
+     "заправив машину на 50",
+     "купив бензин 40",
+     "паркування 3 євро"
+    ],
+    "en": [
+     "paid for petrol 40",
+     "parking 3 euro",
+     "new tyres 200"
+    ],
+    "de": [
+     "Benzin für 40 Euro",
+     "Parkplatz 3 Euro",
+     "Werkstatt 200"
+    ]
+   }
+  },
+  {
+   "id": "kids",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "ребен",
+     "ребён",
+     "детск",
+     "памперс",
+     "подгузник",
+     "коляск",
+     "игрушк",
+     "садик",
+     "нян"
+    ],
+    "uk": [
+     "дитяч",
+     "дитин",
+     "памперс",
+     "підгуз",
+     "візоч",
+     "іграшк",
+     "садоч",
+     "нян"
+    ],
+    "en": [
+     "diaper",
+     "nappies",
+     "toys",
+     "stroller",
+     "daycare",
+     "kindergarten",
+     "nanny",
+     "babysit"
+    ],
+    "de": [
+     "windel",
+     "spielzeug",
+     "kinderwagen",
+     "kindergarten",
+     "kita",
+     "babysitter"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "подгузники 20",
+     "купил ребёнку игрушку 15",
+     "детский сад 100",
+     "няне 50"
+    ],
+    "uk": [
+     "підгузки 20",
+     "купив дитині іграшку 15",
+     "дитячий садок 100"
+    ],
+    "en": [
+     "diapers 20",
+     "bought toys 15",
+     "babysitter 50"
+    ],
+    "de": [
+     "Windeln 20",
+     "Spielzeug gekauft 15",
+     "Kita 100"
+    ]
+   }
+  },
+  {
+   "id": "pets",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "корм",
+     "ветеринар",
+     "собак",
+     "кошк",
+     "кота",
+     "зоомагазин",
+     "наполнител"
+    ],
+    "uk": [
+     "корм",
+     "ветеринар",
+     "собак",
+     "кішк",
+     "кота",
+     "зоомагазин",
+     "наповнювач"
+    ],
+    "en": [
+     "veterinar",
+     "puppy",
+     "kitten",
+     "kibble",
+     "dog",
+     "litter"
+    ],
+    "de": [
+     "tierarzt",
+     "tierfutter",
+     "hundefutter",
+     "katze",
+     "haustier"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "корм собаке 15",
+     "ветеринар 40",
+     "для кота наполнитель 8"
+    ],
+    "uk": [
+     "корм собаці 15",
+     "ветеринар 40",
+     "наповнювач для кота 8"
+    ],
+    "en": [
+     "kibble for the dog 15",
+     "veterinarian 40",
+     "litter 8"
+    ],
+    "de": [
+     "Tierarzt 40",
+     "Hundefutter 15",
+     "Katzenstreu 8"
+    ]
+   }
+  },
+  {
+   "id": "sport",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "спорт",
+     "фитнес",
+     "трениров",
+     "абонемент",
+     "бассейн",
+     "тренер",
+     "йог"
+    ],
+    "uk": [
+     "спорт",
+     "фітнес",
+     "тренув",
+     "абонемент",
+     "басейн",
+     "тренер",
+     "йог"
+    ],
+    "en": [
+     "gym",
+     "fitness",
+     "workout",
+     "swimming",
+     "yoga",
+     "trainer",
+     "sport"
+    ],
+    "de": [
+     "sport",
+     "fitness",
+     "training",
+     "schwimmbad",
+     "yoga",
+     "trainer"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "спортзал 30",
+     "абонемент в бассейн 45",
+     "йога 10"
+    ],
+    "uk": [
+     "спортзал 30",
+     "абонемент у басейн 45",
+     "йога 10"
+    ],
+    "en": [
+     "gym 30",
+     "yoga class 10",
+     "swimming 5"
+    ],
+    "de": [
+     "Fitnessstudio 30",
+     "Schwimmbad 5",
+     "Yoga 10"
+    ]
+   }
+  },
+  {
+   "id": "beauty",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "парикмахер",
+     "маникюр",
+     "стрижк",
+     "косметик",
+     "барбер",
+     "салон"
+    ],
+    "uk": [
+     "перукар",
+     "манікюр",
+     "стрижк",
+     "косметик",
+     "барбер",
+     "салон"
+    ],
+    "en": [
+     "haircut",
+     "hairdress",
+     "manicure",
+     "cosmetic",
+     "makeup",
+     "barber",
+     "salon"
+    ],
+    "de": [
+     "friseur",
+     "maniküre",
+     "kosmetik",
+     "haarschnitt",
+     "barbier"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "стрижка 20",
+     "маникюр 35",
+     "косметика 18"
+    ],
+    "uk": [
+     "стрижка 20",
+     "манікюр 35",
+     "косметика 18"
+    ],
+    "en": [
+     "haircut 20",
+     "manicure 35",
+     "cosmetics 18"
+    ],
+    "de": [
+     "Friseur 20",
+     "Maniküre 35",
+     "Kosmetik 18"
+    ]
+   }
+  },
+  {
+   "id": "travel",
+   "direction": "expense",
+   "common": [
+    "booking",
+    "airbnb"
+   ],
+   "words": {
+    "ru": [
+     "путешеств",
+     "отпуск",
+     "отел",
+     "гостиниц",
+     "авиабилет",
+     "хостел",
+     "экскурси"
+    ],
+    "uk": [
+     "подорож",
+     "відпустк",
+     "готел",
+     "авіаквит",
+     "хостел",
+     "екскурсі"
+    ],
+    "en": [
+     "hotel",
+     "hostel",
+     "flight",
+     "vacation",
+     "holiday",
+     "excursion",
+     "luggage"
+    ],
+    "de": [
+     "hotel",
+     "hostel",
+     "urlaub",
+     "flug",
+     "ausflug",
+     "reise",
+     "unterkunft"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "отель 120",
+     "авиабилеты 200",
+     "экскурсия 30",
+     "airbnb 90"
+    ],
+    "uk": [
+     "готель 120",
+     "авіаквитки 200",
+     "екскурсія 30"
+    ],
+    "en": [
+     "hotel 120",
+     "flight 200",
+     "airbnb 90"
+    ],
+    "de": [
+     "Hotel 120",
+     "Flug 200",
+     "Ausflug 30"
+    ]
+   }
+  },
+  {
+   "id": "home",
+   "direction": "expense",
+   "common": [
+    "ikea"
+   ],
+   "words": {
+    "ru": [
+     "ремонт",
+     "мебел",
+     "посуд",
+     "инструмент",
+     "стройматериал",
+     "сантехник"
+    ],
+    "uk": [
+     "ремонт",
+     "мебл",
+     "посуд",
+     "інструмент",
+     "будматеріал",
+     "сантехнік"
+    ],
+    "en": [
+     "furniture",
+     "repair",
+     "renovation",
+     "plumber",
+     "tools",
+     "dishes"
+    ],
+    "de": [
+     "möbel",
+     "reparatur",
+     "renovierung",
+     "werkzeug",
+     "geschirr",
+     "klempner"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "мебель 300",
+     "ремонт ванной 500",
+     "ikea 60",
+     "посуда 25"
+    ],
+    "uk": [
+     "меблі 300",
+     "ремонт ванної 500",
+     "посуд 25"
+    ],
+    "en": [
+     "furniture 300",
+     "plumber 80",
+     "ikea 60"
+    ],
+    "de": [
+     "Möbel 300",
+     "Klempner 80",
+     "ikea 60"
+    ]
+   }
+  },
+  {
+   "id": "electronics",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "техник",
+     "ноутбук",
+     "наушник",
+     "компьютер",
+     "зарядк",
+     "монитор"
+    ],
+    "uk": [
+     "технік",
+     "ноутбук",
+     "навушник",
+     "компютер",
+     "зарядк",
+     "монітор"
+    ],
+    "en": [
+     "laptop",
+     "headphone",
+     "charger",
+     "computer",
+     "monitor",
+     "keyboard",
+     "gadget"
+    ],
+    "de": [
+     "laptop",
+     "kopfhörer",
+     "ladegerät",
+     "computer",
+     "monitor",
+     "smartphone"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "купил ноутбук 700",
+     "наушники 50",
+     "зарядка 15"
+    ],
+    "uk": [
+     "купив ноутбук 700",
+     "навушники 50",
+     "комп'ютер 900"
+    ],
+    "en": [
+     "bought a laptop 700",
+     "headphones 50",
+     "charger 15"
+    ],
+    "de": [
+     "Laptop gekauft 700",
+     "Kopfhörer 50",
+     "Ladegerät 15"
+    ]
+   }
+  },
+  {
+   "id": "taxes",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "налог",
+     "штраф",
+     "пошлин",
+     "госпошлин"
+    ],
+    "uk": [
+     "подат",
+     "штраф",
+     "мито",
+     "держмито"
+    ],
+    "en": [
+     "tax",
+     "penalty",
+     "customs"
+    ],
+    "de": [
+     "steuer",
+     "strafzettel",
+     "bußgeld",
+     "zoll"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "штраф 30",
+     "налог 100",
+     "госпошлина 20"
+    ],
+    "uk": [
+     "штраф 30",
+     "податок 100",
+     "мито 20"
+    ],
+    "en": [
+     "tax 100",
+     "customs 20",
+     "penalty 30"
+    ],
+    "de": [
+     "Steuer 100",
+     "Bußgeld 30",
+     "Zoll 20"
+    ]
+   }
+  },
+  {
+   "id": "insurance",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "страхов",
+     "полис"
+    ],
+    "uk": [
+     "страхов",
+     "страхув",
+     "поліс"
+    ],
+    "en": [
+     "insurance"
+    ],
+    "de": [
+     "versicherung"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "страховка 80",
+     "полис 60"
+    ],
+    "uk": [
+     "страховка 80",
+     "поліс 60"
+    ],
+    "en": [
+     "insurance 80"
+    ],
+    "de": [
+     "Versicherung 80"
+    ]
+   }
+  },
+  {
+   "id": "loans",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "кредит",
+     "рассрочк",
+     "займ"
+    ],
+    "uk": [
+     "кредит",
+     "розстрочк",
+     "позик"
+    ],
+    "en": [
+     "loan",
+     "installment",
+     "instalment"
+    ],
+    "de": [
+     "kredit",
+     "darlehen",
+     "ratenzahlung"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "платёж по кредиту 200",
+     "рассрочка 50"
+    ],
+    "uk": [
+     "платіж за кредитом 200",
+     "розстрочка 50"
+    ],
+    "en": [
+     "loan 200",
+     "installment 50"
+    ],
+    "de": [
+     "Kredit 200",
+     "Darlehen 50"
+    ]
+   }
+  },
+  {
+   "id": "fees",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "комисси"
+    ],
+    "uk": [
+     "комісі"
+    ],
+    "en": [
+     "fees",
+     "commission",
+     "overdraft"
+    ],
+    "de": [
+     "gebühr",
+     "kontoführung"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "комиссия банка 5"
+    ],
+    "uk": [
+     "комісія банку 5"
+    ],
+    "en": [
+     "bank fees 5"
+    ],
+    "de": [
+     "Gebühren 5"
+    ]
+   }
+  },
+  {
+   "id": "habits",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "сигарет",
+     "табак",
+     "вейп",
+     "пиво",
+     "вино",
+     "вина",
+     "алкогол"
+    ],
+    "uk": [
+     "цигарк",
+     "сигарет",
+     "тютюн",
+     "вейп",
+     "пиво",
+     "вино",
+     "вина",
+     "алкогол"
+    ],
+    "en": [
+     "cigarette",
+     "tobacco",
+     "vape",
+     "beer",
+     "wine",
+     "alcohol"
+    ],
+    "de": [
+     "zigarette",
+     "tabak",
+     "bier",
+     "wein",
+     "alkohol",
+     "schnaps"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "сигареты 6",
+     "купил пиво 4",
+     "бутылка вина 9"
+    ],
+    "uk": [
+     "цигарки 6",
+     "купив пиво 4",
+     "пляшка вина 9"
+    ],
+    "en": [
+     "cigarettes 6",
+     "bought beer 4",
+     "wine 9"
+    ],
+    "de": [
+     "Zigaretten 6",
+     "Bier gekauft 4",
+     "Wein 9"
+    ]
+   }
+  },
+  {
+   "id": "charity",
+   "direction": "expense",
+   "common": [],
+   "words": {
+    "ru": [
+     "донат",
+     "пожертв",
+     "благотвор"
+    ],
+    "uk": [
+     "донат",
+     "пожертв",
+     "благодійн"
+    ],
+    "en": [
+     "donat",
+     "charity"
+    ],
+    "de": [
+     "spende"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "донат 10",
+     "пожертвовал 20"
+    ],
+    "uk": [
+     "донат 10",
+     "пожертва 20"
+    ],
+    "en": [
+     "donation 10",
+     "charity 20"
+    ],
+    "de": [
+     "Spende 10"
+    ]
+   }
+  },
+  {
+   "id": "delivery",
+   "direction": "expense",
+   "common": [
+    "glovo",
+    "wolt"
+   ],
+   "words": {
+    "ru": [
+     "доставк",
+     "пицц",
+     "суши"
+    ],
+    "uk": [
+     "доставк",
+     "піц",
+     "суші"
+    ],
+    "en": [
+     "delivery",
+     "takeaway",
+     "pizza",
+     "sushi"
+    ],
+    "de": [
+     "lieferung",
+     "lieferdienst",
+     "pizza",
+     "sushi"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "доставка 15",
+     "пицца 12",
+     "glovo 18"
+    ],
+    "uk": [
+     "доставка 15",
+     "піца 12",
+     "glovo 18"
+    ],
+    "en": [
+     "pizza 12",
+     "takeaway 15",
+     "wolt 18"
+    ],
+    "de": [
+     "Pizza 12",
+     "Lieferung 15",
+     "wolt 18"
+    ]
+   }
+  },
+  {
+   "id": "crypto",
+   "direction": "income",
+   "common": [
+    "btc",
+    "eth",
+    "usdt"
+   ],
+   "words": {
+    "ru": [
+     "крипт",
+     "биткоин",
+     "биткойн"
+    ],
+    "uk": [
+     "крипт",
+     "біткоїн",
+     "біткойн"
+    ],
+    "en": [
+     "crypto",
+     "bitcoin"
+    ],
+    "de": [
+     "krypto",
+     "bitcoin"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "Получил доход от криптовалюты 100 евро",
+     "продал биткоин на 100",
+     "получил 50 usdt",
+     "доход с крипты 70"
+    ],
+    "uk": [
+     "Отримав дохід від криптовалюти 100 євро",
+     "продав біткоїн на 100"
+    ],
+    "en": [
+     "received 100 from crypto",
+     "sold bitcoin for 100"
+    ],
+    "de": [
+     "100 Euro mit Kryptowährung verdient",
+     "Bitcoin verkauft 100"
+    ]
+   }
+  },
+  {
+   "id": "letting",
+   "direction": "income",
+   "common": [],
+   "words": {
+    "ru": [
+     "аренд",
+     "квартирант"
+    ],
+    "uk": [
+     "оренд",
+     "квартирант"
+    ],
+    "en": [
+     "rent",
+     "tenant",
+     "lodger"
+    ],
+    "de": [
+     "miete",
+     "untermiete"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "получил аренду 300"
+    ],
+    "uk": [
+     "отримав оренду 300"
+    ],
+    "en": [
+     "received rent 300"
+    ],
+    "de": [
+     "Miete erhalten 300"
+    ]
+   }
+  },
+  {
+   "id": "dividends",
+   "direction": "income",
+   "common": [],
+   "words": {
+    "ru": [
+     "дивиденд",
+     "купон",
+     "облигац",
+     "брокер"
+    ],
+    "uk": [
+     "дивіденд",
+     "купон",
+     "облігац",
+     "брокер"
+    ],
+    "en": [
+     "dividend",
+     "coupon",
+     "bonds",
+     "broker"
+    ],
+    "de": [
+     "dividende",
+     "kupon",
+     "anleihe",
+     "broker"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "получил дивиденды 40",
+     "доход по облигациям 30"
+    ],
+    "uk": [
+     "отримав дивіденди 40",
+     "дохід з облігацій 30"
+    ],
+    "en": [
+     "received dividends 40",
+     "income from bonds 30"
+    ],
+    "de": [
+     "Dividende erhalten 40"
+    ]
+   }
+  },
+  {
+   "id": "cashback",
+   "direction": "income",
+   "common": [
+    "cashback"
+   ],
+   "words": {
+    "ru": [
+     "кэшбэк",
+     "кешбэк"
+    ],
+    "uk": [
+     "кешбек",
+     "кешбэк"
+    ],
+    "en": [],
+    "de": []
+   },
+   "phrases": {
+    "ru": [
+     "кэшбэк 5"
+    ],
+    "uk": [
+     "кешбек 5"
+    ],
+    "en": [
+     "cashback 5"
+    ],
+    "de": [
+     "Cashback 5"
+    ]
+   }
+  },
+  {
+   "id": "selling",
+   "direction": "income",
+   "common": [
+    "olx",
+    "vinted",
+    "ebay"
+   ],
+   "words": {
+    "ru": [
+     "авито",
+     "барахолк"
+    ],
+    "uk": [
+     "барахолк"
+    ],
+    "en": [
+     "marketplace"
+    ],
+    "de": [
+     "flohmarkt",
+     "kleinanzeigen"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "продал на olx 30",
+     "продал на авито 20"
+    ],
+    "uk": [
+     "продав на olx 30"
+    ],
+    "en": [
+     "sold on ebay 30"
+    ],
+    "de": [
+     "auf dem Flohmarkt verkauft 30"
+    ]
+   }
+  },
+  {
+   "id": "refunds",
+   "direction": "income",
+   "common": [],
+   "words": {
+    "ru": [
+     "возврат",
+     "возмещ"
+    ],
+    "uk": [
+     "поверн",
+     "відшкод"
+    ],
+    "en": [
+     "refund",
+     "reimburs",
+     "compensat"
+    ],
+    "de": [
+     "rückerstattung",
+     "rückzahlung",
+     "erstattung"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "возврат за билет 40",
+     "пришёл возврат 20"
+    ],
+    "uk": [
+     "повернення за квиток 40"
+    ],
+    "en": [
+     "refund 40"
+    ],
+    "de": [
+     "Rückerstattung 40"
+    ]
+   }
+  },
+  {
+   "id": "benefits",
+   "direction": "income",
+   "common": [],
+   "words": {
+    "ru": [
+     "пенси",
+     "пособи",
+     "стипенди",
+     "алимент",
+     "субсиди"
+    ],
+    "uk": [
+     "пенсі",
+     "допомог",
+     "стипенді",
+     "алімент",
+     "субсиді"
+    ],
+    "en": [
+     "pension",
+     "benefit",
+     "scholarship",
+     "alimony",
+     "allowance"
+    ],
+    "de": [
+     "rente",
+     "stipendium",
+     "kindergeld",
+     "unterhalt",
+     "zuschuss"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "получил пенсию 200",
+     "пособие 100"
+    ],
+    "uk": [
+     "отримав пенсію 200",
+     "стипендія 100"
+    ],
+    "en": [
+     "received pension 200",
+     "scholarship 100"
+    ],
+    "de": [
+     "Rente erhalten 200",
+     "Kindergeld 250"
+    ]
+   }
+  },
+  {
+   "id": "bonus",
+   "direction": "income",
+   "common": [],
+   "words": {
+    "ru": [
+     "преми",
+     "бонус"
+    ],
+    "uk": [
+     "премі",
+     "бонус"
+    ],
+    "en": [
+     "bonus",
+     "award"
+    ],
+    "de": [
+     "bonus",
+     "prämie",
+     "weihnachtsgeld"
+    ]
+   },
+   "phrases": {
+    "ru": [
+     "получил премию 100",
+     "бонус 50"
+    ],
+    "uk": [
+     "отримав премію 100",
+     "бонус 50"
+    ],
+    "en": [
+     "received a bonus 100"
+    ],
+    "de": [
+     "Prämie erhalten 100"
+    ]
+   }
+  }
+ ],
+ "knownMisses": [
+  {
+   "language": "en",
+   "phrase": "dog food 15",
+   "wanted": "pets",
+   "reached": "groceries"
+  },
+  {
+   "language": "en",
+   "phrase": "parking penalty 30",
+   "wanted": "taxes",
+   "reached": "car"
+  },
+  {
+   "language": "ru",
+   "phrase": "ремонт машины 200",
+   "wanted": "car",
+   "reached": "home"
+  }
+ ],
+ "mustNotReach": [
+  {
+   "language": "en",
+   "phrase": "taxi 12",
+   "topic": "taxes"
+  },
+  {
+   "language": "en",
+   "phrase": "Toyota repair 90",
+   "topic": "kids"
+  },
+  {
+   "language": "de",
+   "phrase": "hundert Euro Miete",
+   "topic": "pets"
+  }
+ ],
+ "wordForms": {
+  "криптовалюта": [
+   "криптовалют"
+  ],
+  "подгузники": [
+   "подгузник"
+  ],
+  "животные": [
+   "животны"
+  ],
+  "кофе": [
+   "кофе"
+  ],
+  "няня": [
+   "няня"
+  ],
+  "дети": [
+   "дети"
+  ],
+  "Семья": [
+   "семья"
+  ],
+  "ребёнок": [
+   "ребёнок",
+   "ребенок"
+  ],
+  "btc": [
+   "btc"
+  ],
+  "Netflix": [
+   "netflix"
+  ],
+  "аквапарк": [
+   "аквапарк"
+  ]
+ },
+ "neverOffered": {
+  "numerals": [
+   "acht",
+   "achtundachtzig",
+   "achtunddreissig",
+   "achtundfünfzig",
+   "achtundneunzig",
+   "achtundsechzig",
+   "achtundsiebzig",
+   "achtundvierzig",
+   "achtundzwanzig",
+   "achtzehn",
+   "achtzig",
+   "anderthalb",
+   "drei",
+   "dreissig",
+   "dreiundachtzig",
+   "dreiunddreissig",
+   "dreiundfünfzig",
+   "dreiundneunzig",
+   "dreiundsechzig",
+   "dreiundsiebzig",
+   "dreiundvierzig",
+   "dreiundzwanzig",
+   "dreizehn",
+   "eight",
+   "eighteen",
+   "eighty",
+   "ein",
+   "eineinhalb",
+   "eins",
+   "einundachtzig",
+   "einunddreissig",
+   "einundfünfzig",
+   "einundneunzig",
+   "einundsechzig",
+   "einundsiebzig",
+   "einundvierzig",
+   "einundzwanzig",
+   "eleven",
+   "elf",
+   "fifteen",
+   "fifty",
+   "five",
+   "forty",
+   "four",
+   "fourteen",
+   "fünf",
+   "fünfundachtzig",
+   "fünfunddreissig",
+   "fünfundfünfzig",
+   "fünfundneunzig",
+   "fünfundsechzig",
+   "fünfundsiebzig",
+   "fünfundvierzig",
+   "fünfundzwanzig",
+   "fünfzehn",
+   "fünfzig",
+   "grand",
+   "hundert",
+   "hundred",
+   "million",
+   "millionen",
+   "millions",
+   "neun",
+   "neunundachtzig",
+   "neununddreissig",
+   "neunundfünfzig",
+   "neunundneunzig",
+   "neunundsechzig",
+   "neunundsiebzig",
+   "neunundvierzig",
+   "neunundzwanzig",
+   "neunzehn",
+   "neunzig",
+   "nine",
+   "nineteen",
+   "ninety",
+   "null",
+   "one",
+   "sechs",
+   "sechsundachtzig",
+   "sechsunddreissig",
+   "sechsundfünfzig",
+   "sechsundneunzig",
+   "sechsundsechzig",
+   "sechsundsiebzig",
+   "sechsundvierzig",
+   "sechsundzwanzig",
+   "sechzehn",
+   "sechzig",
+   "seven",
+   "seventeen",
+   "seventy",
+   "sieben",
+   "siebenundachtzig",
+   "siebenunddreissig",
+   "siebenundfünfzig",
+   "siebenundneunzig",
+   "siebenundsechzig",
+   "siebenundsiebzig",
+   "siebenundvierzig",
+   "siebenundzwanzig",
+   "siebzehn",
+   "siebzig",
+   "six",
+   "sixteen",
+   "sixty",
+   "tausend",
+   "ten",
+   "thirteen",
+   "thirty",
+   "thousand",
+   "thousands",
+   "three",
+   "twelve",
+   "twenty",
+   "two",
+   "vier",
+   "vierundachtzig",
+   "vierunddreissig",
+   "vierundfünfzig",
+   "vierundneunzig",
+   "vierundsechzig",
+   "vierundsiebzig",
+   "vierundvierzig",
+   "vierundzwanzig",
+   "vierzehn",
+   "vierzig",
+   "zehn",
+   "zero",
+   "zwanzig",
+   "zwei",
+   "zweiundachtzig",
+   "zweiunddreissig",
+   "zweiundfünfzig",
+   "zweiundneunzig",
+   "zweiundsechzig",
+   "zweiundsiebzig",
+   "zweiundvierzig",
+   "zweiundzwanzig",
+   "zwölf",
+   "восемнадцать",
+   "восемь",
+   "восемьдесят",
+   "восемьсот",
+   "восьми",
+   "восьмидесяти",
+   "восьмисот",
+   "вісім",
+   "вісімдесят",
+   "вісімнадцять",
+   "вісімсот",
+   "два",
+   "двадцати",
+   "двадцать",
+   "двадцяти",
+   "двадцять",
+   "дванадцять",
+   "две",
+   "двенадцать",
+   "двести",
+   "двох",
+   "двохсот",
+   "двух",
+   "двухсот",
+   "дві",
+   "двісті",
+   "девяноста",
+   "девяносто",
+   "девяти",
+   "девятисот",
+   "девятнадцать",
+   "девятнадцять",
+   "девятсот",
+   "девять",
+   "девятьсот",
+   "десяти",
+   "десять",
+   "миллион",
+   "миллиона",
+   "миллионов",
+   "миллиону",
+   "мільйон",
+   "мільйона",
+   "мільйони",
+   "мільйонів",
+   "ноль",
+   "нуль",
+   "один",
+   "одинадцять",
+   "одиннадцать",
+   "одна",
+   "одне",
+   "одно",
+   "одну",
+   "полтора",
+   "полторы",
+   "пятдесят",
+   "пяти",
+   "пятидесяти",
+   "пятисот",
+   "пятнадцать",
+   "пятнадцять",
+   "пятсот",
+   "пять",
+   "пятьдесят",
+   "пятьсот",
+   "півтора",
+   "півтори",
+   "семи",
+   "семидесяти",
+   "семисот",
+   "семнадцать",
+   "семь",
+   "семьдесят",
+   "семьсот",
+   "сорок",
+   "сорока",
+   "ста",
+   "сто",
+   "сім",
+   "сімдесят",
+   "сімнадцять",
+   "сімсот",
+   "тисяч",
+   "тисяча",
+   "тисячею",
+   "тисячу",
+   "тисячі",
+   "трех",
+   "трехсот",
+   "три",
+   "тридцати",
+   "тридцать",
+   "тридцяти",
+   "тридцять",
+   "тринадцать",
+   "тринадцять",
+   "триста",
+   "трьох",
+   "трьохсот",
+   "трёх",
+   "трёхсот",
+   "тысяч",
+   "тысяча",
+   "тысячей",
+   "тысячи",
+   "тысячу",
+   "четыре",
+   "четыреста",
+   "четырех",
+   "четырехсот",
+   "четырнадцать",
+   "четырёх",
+   "четырёхсот",
+   "чотири",
+   "чотириста",
+   "чотирнадцять",
+   "чотирьох",
+   "чотирьохсот",
+   "шести",
+   "шестидесяти",
+   "шестисот",
+   "шестнадцать",
+   "шесть",
+   "шестьдесят",
+   "шестьсот",
+   "шістдесят",
+   "шістнадцять",
+   "шістсот",
+   "шість"
+  ],
+  "currencies": [
+   "buck",
+   "bucks",
+   "cent",
+   "cents",
+   "chf",
+   "cny",
+   "crown",
+   "crowns",
+   "czk",
+   "dollar",
+   "dollars",
+   "eur",
+   "euro",
+   "euros",
+   "franc",
+   "francs",
+   "franken",
+   "gbp",
+   "griwna",
+   "griwnas",
+   "hryvnas",
+   "hryvnia",
+   "hryvnias",
+   "hryvnya",
+   "hryvnyas",
+   "hrywnia",
+   "hrywnja",
+   "hrywnjas",
+   "ils",
+   "jpy",
+   "koruna",
+   "krona",
+   "krone",
+   "kronen",
+   "kroner",
+   "kronor",
+   "kzt",
+   "lari",
+   "lira",
+   "liras",
+   "pence",
+   "penny",
+   "pfund",
+   "pln",
+   "pound",
+   "pounds",
+   "quid",
+   "rouble",
+   "roubles",
+   "rub",
+   "rubel",
+   "ruble",
+   "rubles",
+   "rupee",
+   "rupees",
+   "rupie",
+   "rupien",
+   "schekel",
+   "shekel",
+   "shekels",
+   "tenge",
+   "uah",
+   "usd",
+   "yen",
+   "yuan",
+   "zloty",
+   "zlotys",
+   "złoty",
+   "бакс",
+   "баксов",
+   "баксів",
+   "гривен",
+   "гривень",
+   "гривна",
+   "гривне",
+   "гривну",
+   "гривны",
+   "гривню",
+   "гривня",
+   "гривнях",
+   "гривні",
+   "грн",
+   "долар",
+   "долара",
+   "доларах",
+   "долари",
+   "доларів",
+   "доллар",
+   "доллара",
+   "долларам",
+   "долларах",
+   "долларов",
+   "евро",
+   "злотий",
+   "злотих",
+   "злотого",
+   "злотые",
+   "злотый",
+   "злотых",
+   "злоті",
+   "иен",
+   "иена",
+   "иены",
+   "копеек",
+   "копейка",
+   "копейки",
+   "копійка",
+   "копійки",
+   "копійок",
+   "крон",
+   "крона",
+   "кронами",
+   "кронах",
+   "кроне",
+   "крони",
+   "крону",
+   "кроны",
+   "лари",
+   "ларі",
+   "лир",
+   "лира",
+   "лиры",
+   "лір",
+   "ліра",
+   "ліри",
+   "руб",
+   "рублей",
+   "рубль",
+   "рубля",
+   "рублям",
+   "рублях",
+   "рублі",
+   "рублів",
+   "тенге",
+   "франк",
+   "франка",
+   "франкам",
+   "франки",
+   "франков",
+   "франків",
+   "фунт",
+   "фунта",
+   "фунтам",
+   "фунти",
+   "фунтов",
+   "фунтів",
+   "цент",
+   "цента",
+   "центи",
+   "центов",
+   "центів",
+   "шекелей",
+   "шекель",
+   "шекеля",
+   "шекелі",
+   "шекелів",
+   "юаней",
+   "юань",
+   "юаня",
+   "юані",
+   "юанів",
+   "євро",
+   "єна",
+   "єни"
+  ],
+  "dates": [
+   "achten",
+   "achter",
+   "achtundzwanzigsten",
+   "achtundzwanzigster",
+   "achtzehnten",
+   "achtzehnter",
+   "april",
+   "august",
+   "before",
+   "day",
+   "days",
+   "december",
+   "dezember",
+   "dienstag",
+   "donnerstag",
+   "dreissigsten",
+   "dreissigster",
+   "dreiundzwanzigsten",
+   "dreiundzwanzigster",
+   "dreizehnten",
+   "dreizehnter",
+   "dritten",
+   "dritter",
+   "eighteenth",
+   "eighth",
+   "einunddreissigsten",
+   "einunddreissigster",
+   "einundzwanzigsten",
+   "einundzwanzigster",
+   "eleventh",
+   "elften",
+   "elfter",
+   "ersten",
+   "erster",
+   "februar",
+   "february",
+   "fifteenth",
+   "fifth",
+   "first",
+   "fourteenth",
+   "fourth",
+   "freitag",
+   "friday",
+   "fünften",
+   "fünfter",
+   "fünfundzwanzigsten",
+   "fünfundzwanzigster",
+   "fünfzehnten",
+   "fünfzehnter",
+   "gestern",
+   "heute",
+   "hour",
+   "hours",
+   "jahr",
+   "jahre",
+   "jahren",
+   "januar",
+   "january",
+   "juli",
+   "july",
+   "june",
+   "juni",
+   "maerz",
+   "mai",
+   "march",
+   "may",
+   "minute",
+   "minuten",
+   "minutes",
+   "mittwoch",
+   "monat",
+   "monate",
+   "monaten",
+   "monday",
+   "montag",
+   "month",
+   "months",
+   "märz",
+   "neunten",
+   "neunter",
+   "neunundzwanzigsten",
+   "neunundzwanzigster",
+   "neunzehnten",
+   "neunzehnter",
+   "nineteenth",
+   "ninth",
+   "november",
+   "october",
+   "oktober",
+   "samstag",
+   "saturday",
+   "sechsten",
+   "sechster",
+   "sechsundzwanzigsten",
+   "sechsundzwanzigster",
+   "sechzehnten",
+   "sechzehnter",
+   "second",
+   "september",
+   "seventeenth",
+   "seventh",
+   "siebenundzwanzigsten",
+   "siebenundzwanzigster",
+   "siebten",
+   "siebter",
+   "siebzehnten",
+   "siebzehnter",
+   "sixteenth",
+   "sixth",
+   "sonnabend",
+   "sonntag",
+   "stunde",
+   "stunden",
+   "sunday",
+   "tag",
+   "tage",
+   "tagen",
+   "tenth",
+   "the",
+   "third",
+   "thirteenth",
+   "thirtieth",
+   "thursday",
+   "today",
+   "tuesday",
+   "twelfth",
+   "twentieth",
+   "vierten",
+   "vierter",
+   "vierundzwanzigsten",
+   "vierundzwanzigster",
+   "vierzehnten",
+   "vierzehnter",
+   "vorgestern",
+   "wednesday",
+   "week",
+   "weeks",
+   "woche",
+   "wochen",
+   "year",
+   "years",
+   "yesterday",
+   "zehnten",
+   "zehnter",
+   "zwanzigsten",
+   "zwanzigster",
+   "zweiten",
+   "zweiter",
+   "zweiundzwanzigsten",
+   "zweiundzwanzigster",
+   "zwölften",
+   "zwölfter",
+   "август",
+   "августа",
+   "апрель",
+   "апреля",
+   "березень",
+   "березня",
+   "вересень",
+   "вересня",
+   "восемнадцатого",
+   "воскресенье",
+   "восьмого",
+   "вторник",
+   "второго",
+   "вчера",
+   "вчора",
+   "вівторок",
+   "вісімнадцятого",
+   "год",
+   "года",
+   "годин",
+   "години",
+   "годину",
+   "грудень",
+   "грудня",
+   "двадцатого",
+   "двадцятого",
+   "дванадцятого",
+   "двенадцатого",
+   "девятнадцатого",
+   "девятнадцятого",
+   "девятого",
+   "декабрь",
+   "декабря",
+   "день",
+   "десятого",
+   "дней",
+   "дня",
+   "дні",
+   "днів",
+   "другого",
+   "жовтень",
+   "жовтня",
+   "июль",
+   "июля",
+   "июнь",
+   "июня",
+   "квітень",
+   "квітня",
+   "лет",
+   "липень",
+   "липня",
+   "листопад",
+   "листопада",
+   "лютий",
+   "лютого",
+   "май",
+   "март",
+   "марта",
+   "мая",
+   "месяц",
+   "месяца",
+   "месяцев",
+   "минут",
+   "минуту",
+   "минуты",
+   "місяць",
+   "місяця",
+   "місяці",
+   "місяців",
+   "недели",
+   "недель",
+   "неделю",
+   "неділю",
+   "неділя",
+   "ноябрь",
+   "ноября",
+   "одинадцятого",
+   "одиннадцатого",
+   "октябрь",
+   "октября",
+   "первого",
+   "першого",
+   "поза",
+   "позавчера",
+   "позавчора",
+   "позаучора",
+   "понедельник",
+   "понеділок",
+   "пятнадцатого",
+   "пятнадцятого",
+   "пятница",
+   "пятницу",
+   "пятницю",
+   "пятниця",
+   "пятого",
+   "роки",
+   "року",
+   "років",
+   "рік",
+   "сегодня",
+   "седьмого",
+   "семнадцатого",
+   "сентябрь",
+   "сентября",
+   "середа",
+   "середу",
+   "серпень",
+   "серпня",
+   "среда",
+   "среду",
+   "суббота",
+   "субботу",
+   "субота",
+   "суботу",
+   "сьогодні",
+   "сьомого",
+   "сімнадцятого",
+   "січень",
+   "січня",
+   "тиждень",
+   "тижня",
+   "тижні",
+   "тижнів",
+   "травень",
+   "травня",
+   "третьего",
+   "третього",
+   "тридцатого",
+   "тридцятого",
+   "тринадцатого",
+   "тринадцятого",
+   "учора",
+   "февраль",
+   "февраля",
+   "хвилин",
+   "хвилини",
+   "хвилину",
+   "час",
+   "часа",
+   "часов",
+   "червень",
+   "червня",
+   "четвер",
+   "четверг",
+   "четвертого",
+   "четвёртого",
+   "четырнадцатого",
+   "чотирнадцятого",
+   "шестнадцатого",
+   "шестого",
+   "шостого",
+   "шістнадцятого",
+   "январь",
+   "января"
+  ],
+  "verbs": [
+   "abgebucht",
+   "ausbezahlt",
+   "ausgabe",
+   "ausgegeben",
+   "ausgezahlt",
+   "bekam",
+   "bekommen",
+   "bestellt",
+   "bezahlt",
+   "bought",
+   "buy",
+   "charged",
+   "cost",
+   "earned",
+   "earnings",
+   "eingegangen",
+   "einkommen",
+   "einnahme",
+   "erhalten",
+   "erhielt",
+   "erstattet",
+   "expense",
+   "gave",
+   "gekauft",
+   "gezahlt",
+   "gutgeschrieben",
+   "income",
+   "kauf",
+   "kaufte",
+   "ordered",
+   "paid",
+   "payout",
+   "purchas",
+   "received",
+   "reimburs",
+   "sold",
+   "spend",
+   "spent",
+   "verdient",
+   "verkauft",
+   "zahlte",
+   "überwiesen",
+   "вернули",
+   "виплата",
+   "виплатили",
+   "витрата",
+   "витратив",
+   "витратила",
+   "витрачено",
+   "выплата",
+   "выплатили",
+   "віддав",
+   "віддала",
+   "дал",
+   "дала",
+   "дали",
+   "доход",
+   "дохід",
+   "заказал",
+   "заказала",
+   "замовив",
+   "замовила",
+   "заплатив",
+   "заплатил",
+   "заплатила",
+   "заработал",
+   "заработала",
+   "заробив",
+   "заробила",
+   "купив",
+   "купил",
+   "купила",
+   "надходження",
+   "надійшло",
+   "одержав",
+   "одержала",
+   "оплата",
+   "оплатив",
+   "оплатил",
+   "оплатила",
+   "отдал",
+   "отдала",
+   "отримав",
+   "отримала",
+   "отримано",
+   "перевел",
+   "перевела",
+   "перевели",
+   "перевёл",
+   "повернули",
+   "подарил",
+   "подарила",
+   "подарили",
+   "подарував",
+   "подарувала",
+   "подарували",
+   "получено",
+   "получил",
+   "получила",
+   "поступил",
+   "поступила",
+   "поступили",
+   "поступило",
+   "поступление",
+   "потратил",
+   "потратила",
+   "потрачено",
+   "приход",
+   "пришел",
+   "пришла",
+   "пришли",
+   "пришло",
+   "пришёл",
+   "продав",
+   "продал",
+   "продала",
+   "продали",
+   "продано",
+   "пішло",
+   "расход",
+   "скинул",
+   "скинула",
+   "скинули",
+   "списал",
+   "списали",
+   "списано",
+   "сплатив",
+   "сплатила",
+   "трата",
+   "ушло"
+  ]
+ },
+ "moneyNouns": [
+  "bonus",
+  "cashback",
+  "dividend",
+  "dividende",
+  "einkauf",
+  "erstattung",
+  "gehalt",
+  "gutschrift",
+  "kindergeld",
+  "lohn",
+  "monatsgehalt",
+  "paycheck",
+  "payday",
+  "prämie",
+  "refund",
+  "rückerstattung",
+  "rückzahlung",
+  "salary",
+  "urlaubsgeld",
+  "wage",
+  "weihnachtsgeld",
+  "аванс",
+  "возврат",
+  "зарплата",
+  "зарплатню",
+  "зарплатня",
+  "зарплату",
+  "кешбек",
+  "кешбэк",
+  "кэшбэк",
+  "повернення",
+  "премию",
+  "премия",
+  "премію",
+  "премія",
+  "продаж",
+  "продажа"
+ ]
+}

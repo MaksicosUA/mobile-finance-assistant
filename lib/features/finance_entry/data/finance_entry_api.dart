@@ -2254,6 +2254,8 @@ FinanceEntryResult<T> _httpFailure<T>({
       plannedCostIssues: detail.plannedCostIssues,
       goalIssues: detail.goalIssues,
       timezoneIssues: detail.timezoneIssues,
+      takenWord: detail.takenWord,
+      takenBy: detail.takenBy,
     );
   }
   return _failure(kind: FinanceEntryFailureKind.unknown, requestId: requestId);
@@ -2339,6 +2341,8 @@ _ErrorDetail? _tryErrorDetail(
         issues: const <FinanceIssue>[],
         baselineIssues: const <FinanceBaselineIssue>[],
         plannedCostIssues: const <PlannedCostIssue>[],
+        takenWord: _optionalBoundedString(detail['keyword'], 40),
+        takenBy: _optionalBoundedString(detail['owner'], 100),
       );
     }
     // Planned cost issues are a separate code space (ADR 0018), so they are
@@ -2682,6 +2686,8 @@ FinanceEntryFailureResult<T> _failure<T>({
   List<PlannedCostIssue> plannedCostIssues = const [],
   List<SavingsGoalIssue> goalIssues = const [],
   List<FinanceTimezoneIssue> timezoneIssues = const [],
+  String? takenWord,
+  String? takenBy,
 }) {
   return FinanceEntryFailureResult<T>(
     FinanceEntryFailure(
@@ -2693,8 +2699,20 @@ FinanceEntryFailureResult<T> _failure<T>({
       plannedCostIssues: plannedCostIssues,
       goalIssues: goalIssues,
       timezoneIssues: timezoneIssues,
+      takenWord: takenWord,
+      takenBy: takenBy,
     ),
   );
+}
+
+/// A piece of the person's own catalogue inside a refusal, or null when the
+/// refusal carries none.
+String? _optionalBoundedString(Object? raw, int maximumLength) {
+  if (raw == null) return null;
+  if (raw is! String || raw.isEmpty || raw.length > maximumLength) {
+    throw const FormatException('Invalid Finance error detail.');
+  }
+  return raw;
 }
 
 FinanceEntryFailureResult<T> _localFailure<T>(FinanceEntryFailureKind kind) {
@@ -2884,9 +2902,13 @@ final class _ErrorDetail {
     required this.plannedCostIssues,
     this.goalIssues = const <SavingsGoalIssue>[],
     this.timezoneIssues = const <FinanceTimezoneIssue>[],
+    this.takenWord,
+    this.takenBy,
   });
 
   final FinanceEntryErrorCode code;
+  final String? takenWord;
+  final String? takenBy;
   final List<FinanceIssue> issues;
   final List<FinanceBaselineIssue> baselineIssues;
   final List<PlannedCostIssue> plannedCostIssues;

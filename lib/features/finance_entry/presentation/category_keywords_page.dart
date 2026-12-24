@@ -7,7 +7,9 @@ import '../../../app/theme/app_tokens.dart';
 import '../../../app/widgets/refreshable_message.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/category_keywords_controller.dart';
+import '../domain/category_words.dart';
 import '../domain/finance_entry_result.dart';
+import 'widgets/suggested_words.dart';
 
 /// The words that lead to one category (ADR 0020 step 3).
 ///
@@ -33,6 +35,7 @@ class CategoryKeywordsPage extends ConsumerStatefulWidget {
 
 class _CategoryKeywordsPageState extends ConsumerState<CategoryKeywordsPage> {
   final _controller = TextEditingController();
+  final Set<String> _deselected = {};
   bool _signInRequested = false;
 
   @override
@@ -122,6 +125,24 @@ class _CategoryKeywordsPageState extends ConsumerState<CategoryKeywordsPage> {
   ) {
     final theme = Theme.of(context);
     final notifier = ref.read(categoryKeywordsControllerProvider.notifier);
+    final takenElsewhere = {for (final (:word, owner: _) in state.taken) word};
+    final suggested = [
+      for (final word in suggestedCategoryWords(
+        name: widget.categoryName,
+        language: Localizations.localeOf(context).languageCode,
+        known: state.keywords,
+      ))
+        if (!takenElsewhere.contains(word)) word,
+    ];
+    final selected = [
+      for (final word in suggested)
+        if (!_deselected.contains(word)) word,
+    ];
+    final notice = categoryWordsNotice(
+      l10n,
+      taken: state.taken,
+      withoutRoom: state.withoutRoom,
+    );
     return ListView(
       key: const Key('category-keywords-page'),
       physics: const AlwaysScrollableScrollPhysics(),
@@ -136,8 +157,31 @@ class _CategoryKeywordsPageState extends ConsumerState<CategoryKeywordsPage> {
         if (state.failure case final failure?) ...[
           const SizedBox(height: AppSpacing.md),
           _Message(text: _failureText(l10n, failure)),
+        ] else if (notice.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          _Message(text: notice),
         ],
-        const SizedBox(height: AppSpacing.md),
+        if (suggested.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.lg),
+          SuggestedWords(
+            words: suggested,
+            deselected: _deselected,
+            enabled: !state.isSubmitting,
+            onToggle: (word) => setState(() {
+              if (!_deselected.remove(word)) _deselected.add(word);
+            }),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          FilledButton(
+            key: const Key('suggested-words-save'),
+            onPressed: state.isSubmitting || selected.isEmpty
+                ? null
+                : () => notifier.addAll(selected),
+            child: Text(l10n.categoryWordsSave),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+        ] else
+          const SizedBox(height: AppSpacing.md),
         if (state.keywords.isEmpty)
           Text(
             l10n.categoryKeywordsEmpty,
@@ -207,7 +251,11 @@ class _CategoryKeywordsPageState extends ConsumerState<CategoryKeywordsPage> {
 
   String _failureText(AppLocalizations l10n, FinanceEntryFailure failure) {
     if (failure.code == FinanceEntryErrorCode.categoryKeywordTaken) {
-      return l10n.categoryKeywordsTaken;
+      final word = failure.takenWord;
+      final owner = failure.takenBy;
+      return word == null || owner == null
+          ? l10n.categoryKeywordsTaken
+          : l10n.categoryWordTaken(word, owner);
     }
     if (failure.code == FinanceEntryErrorCode.categoryArchived) {
       return l10n.categoryKeywordsArchived;

@@ -962,6 +962,9 @@ void main() {
       final failure = _failure(result);
       expect(failure.kind, FinanceEntryFailureKind.conflict);
       expect(failure.code, FinanceEntryErrorCode.categoryKeywordTaken);
+      // С-10: the app has to say which word, and where it already leads.
+      expect(failure.takenWord, 'авто');
+      expect(failure.takenBy, 'Транспорт');
     });
 
     test(
