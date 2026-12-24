@@ -102,6 +102,8 @@ if [[ $loopback != "0" ]]; then
   echo "Refusing to publish: the APK points at a loopback address." >&2
   exit 1
 fi
+# What everyone downloads and keeps. Over the limit it stops here, on purpose.
+python3 "$repo_root/tool/check_apk_size.py" "$apk"
 echo "Verified: release build, release key, no loopback address."
 if $check_only; then
   exit 0
