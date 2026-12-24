@@ -8,15 +8,9 @@ import 'package:mobile_finance_assistant/features/timezone/domain/timezone_optio
 
 import '../../support/port_answers.dart';
 
-/// Zones whose seasons differ from the reference, each with its reason
-/// (ADR 0040). None of them is offered by the app.
-const _knownToDiffer = {
-  'America/Havana': 'the package holds newer rules for the winter of 2026',
-  'Cuba': 'another name of America/Havana',
-  'WET': 'a legacy name, different until 1996',
-  'EET': 'a legacy name, different in the 1970s',
-  'Antarctica/Rothera': 'the station did not exist before 1976',
-};
+/// The one zone whose seasons differ from the reference: before 1976 the station
+/// did not exist, and the two databases say so differently (ADR 0040).
+const _knownToDiffer = {'Antarctica/Rothera'};
 
 void main() {
   test('New Year comes to Kyiv first', () {
@@ -100,7 +94,7 @@ void main() {
       if (digest != expected) differ.add(name as String);
     }
 
-    expect(differ, _knownToDiffer.keys.toSet());
+    expect(differ, _knownToDiffer);
     expect(
       timezoneOptions.map((option) => option.id).toSet().intersection(differ),
       isEmpty,
@@ -114,11 +108,6 @@ void main() {
       length: 3762,
     )) {
       final date = CalendarDate.parse(day! as String);
-      if (name == 'America/Havana' &&
-          date >= CalendarDate(2026, 11, 1) &&
-          date <= CalendarDate(2027, 3, 15)) {
-        continue;
-      }
       expect(
         IanaTimeZone.parse(name! as String).startOf(date),
         DateTime.parse(expected! as String),

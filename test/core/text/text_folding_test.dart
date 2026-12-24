@@ -60,7 +60,7 @@ void main() {
   });
 
   test('a word is found from its start and not from its middle', () {
-    final coffee = RegExp('${wordStart}кофе', unicode: true);
+    final coffee = RegExp('$wordStartкофе', unicode: true);
 
     expect(coffee.hasMatch('кофейня'), isTrue);
     expect(coffee.hasMatch('мой кофе'), isTrue);
@@ -68,7 +68,7 @@ void main() {
   });
 
   test('a whole word is not the start of a longer one', () {
-    final whole = RegExp('${wordBoundary}за$wordBoundary', unicode: true);
+    final whole = RegExp('$wordBoundaryза$wordBoundary', unicode: true);
 
     expect(whole.allMatches('заправка за 40'), hasLength(1));
   });
