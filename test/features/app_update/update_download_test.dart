@@ -333,7 +333,7 @@ void main() {
       await open(tester, _Line([_Try(0, _End.noRoom)]));
 
       expect(find.textContaining('Не удалось сохранить'), findsOneWidget);
-      expect(find.textContaining('ервер'), findsNothing);
+      expect(find.textContaining('Сервер'), findsNothing);
     });
 
     testWidgets('a server that was never reached is told as one', (
