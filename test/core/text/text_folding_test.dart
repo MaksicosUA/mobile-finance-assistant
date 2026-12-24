@@ -33,7 +33,7 @@ void main() {
     for (final [phrase, composed, folded, boundaries] in portAnswers(
       'text',
       'phrases',
-      length: 36,
+      length: 38,
     )) {
       final text = phrase! as String;
       expect(toNfc(text), composed, reason: text);

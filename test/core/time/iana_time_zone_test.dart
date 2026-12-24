@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile_finance_assistant/core/time/calendar_date.dart';
 import 'package:mobile_finance_assistant/core/time/iana_time_zone.dart';
 import 'package:mobile_finance_assistant/features/timezone/domain/timezone_options.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../../support/port_answers.dart';
 
@@ -134,12 +135,19 @@ void main() {
   });
 
   test('the zone of the phone plays no part', () {
-    final utc = DateTime.utc(2026, 12, 31, 22, 30);
-
-    expect(
-      IanaTimeZone.parse('Europe/Kyiv').dateAt(utc.toLocal()),
-      IanaTimeZone.parse('Europe/Kyiv').dateAt(utc),
-    );
+    final kyiv = IanaTimeZone.parse('Europe/Kyiv');
+    // Moments as phones in other places would hand them over, whatever zone the
+    // machine running this is in.
+    final places = ['Pacific/Kiritimati', 'Pacific/Pago_Pago', 'Asia/Tokyo'];
+    for (var hour = 0; hour < 24; hour++) {
+      final utc = DateTime.utc(2026, 12, 31, hour, 30);
+      for (final place in places) {
+        final there = tz.TZDateTime.from(utc, tz.getLocation(place));
+        expect(kyiv.dateAt(there), kyiv.dateAt(utc), reason: '$place $utc');
+        expect(kyiv.offsetAt(there), kyiv.offsetAt(utc));
+      }
+      expect(kyiv.dateAt(utc.toLocal()), kyiv.dateAt(utc));
+    }
   });
 
   test('the rules in the package reach five years ahead', () {
