@@ -188,13 +188,19 @@ def _application(store: object | None = None):  # type: ignore[no-untyped-def]
     )
 
 
-async def _get(app: object, path: str, *, authenticated: bool = True):  # type: ignore[no-untyped-def]
+async def _get(  # type: ignore[no-untyped-def]
+    app: object,
+    path: str,
+    extra: dict[str, str] | None = None,
+    *,
+    authenticated: bool = True,
+):
     headers = {"Authorization": "Bearer synthetic"} if authenticated else {}
     async with AsyncClient(
         transport=ASGITransport(app=app),  # type: ignore[arg-type]
         base_url="http://test",
     ) as client:
-        return await client.get(path, headers=headers)
+        return await client.get(path, headers=headers | (extra or {}))
 
 
 def test_an_anonymous_caller_gets_neither_the_manifest_nor_the_file() -> None:
@@ -248,6 +254,21 @@ def test_a_broken_release_answers_503_rather_than_up_to_date(
 
         assert response.status_code == 503
         assert response.json()["detail"]["code"] == "APP_RELEASE_UNAVAILABLE"
+
+    asyncio.run(scenario())
+
+
+def test_a_broken_download_can_be_continued(release_directory: Path) -> None:
+    async def scenario() -> None:
+        store = FilesystemAppReleaseStore(directory=release_directory)
+        response = await _get(
+            _application(store), "/api/v1/app/download", {"Range": "bytes=3-"}
+        )
+
+        assert response.status_code == 206
+        assert response.content == _APK_BYTES[3:]
+        total = len(_APK_BYTES)
+        assert response.headers["content-range"] == f"bytes 3-{total - 1}/{total}"
 
     asyncio.run(scenario())
 
