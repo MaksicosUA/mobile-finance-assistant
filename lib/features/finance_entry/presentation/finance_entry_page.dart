@@ -569,6 +569,9 @@ class _OperationFormState extends ConsumerState<_OperationForm> {
           systemKey: null,
         ),
       );
+      _categoryFilledBySentence = ref
+          .read(categoryLearningControllerProvider.notifier)
+          .wasFoundBySentence(categoryId);
     } else if ((input.category ?? '').isNotEmpty) {
       _categoryChoice = const CategoryFreeText();
     }

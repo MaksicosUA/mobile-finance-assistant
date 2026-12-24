@@ -282,6 +282,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(robot.server.created, 1);
+    // The app asked once; it did not lean on the server refusing the second.
+    expect(robot.server.createAttempts, 1);
+    expect(robot.chosen, 'Аквапарк');
   });
 
   testWidgets('К-13 changing the direction lets it go, like any category', (
@@ -307,6 +310,41 @@ void main() {
     expect(robot.chosen, 'Дети');
     await robot.record();
     expect(robot.recorded.single.categoryId, robot.server.named('Дети').id);
+  });
+
+  testWidgets('К-02 a created category is the person\'s choice, which a later '
+      'sentence does not withdraw', (tester) async {
+    final robot = await openEntry(tester);
+    await robot.say('купил продукты 15');
+    expect(robot.chosen, 'Продукты');
+    await robot.create('Аквапарк');
+    await robot.say('шиномонтаж 40');
+
+    expect(robot.chosen, 'Аквапарк');
+  });
+
+  testWidgets('К-14 but a later sentence still withdraws what an earlier one '
+      'found', (tester) async {
+    final robot = await openEntry(tester);
+    await robot.say('купил продукты 15');
+    expect(robot.chosen, 'Продукты');
+    await robot.review();
+    await robot.tap(const Key('finance-edit'));
+    expect(robot.chosen, 'Продукты');
+    await robot.say('шиномонтаж 40');
+
+    expect(robot.chosen, isNull);
+  });
+
+  testWidgets('К-14 and leaves alone what was chosen by hand', (tester) async {
+    final robot = await openEntry(tester);
+    await robot.say('купил игрушку 15');
+    await robot.pick('Дети');
+    await robot.review();
+    await robot.tap(const Key('finance-edit'));
+    await robot.say('шиномонтаж 40');
+
+    expect(robot.chosen, 'Дети');
   });
 
   testWidgets('a name that is no name is refused without a request', (

@@ -45,6 +45,20 @@ void main() {
       expect(words.length, lessThanOrEqualTo(12));
     });
 
+    test('С-03 neither of the two crowds the other out', () {
+      final words = suggested('Дети и животные');
+      final children = suggested('Дети');
+      final animals = suggested('Животные');
+      expect(words.where(children.contains).length, greaterThanOrEqualTo(5));
+      expect(words.where(animals.contains).length, greaterThanOrEqualTo(5));
+    });
+
+    test('С-02 a short name is the whole word, not how another begins', () {
+      expect(suggested('Cars', language: 'en'), contains('petrol'));
+      expect(suggested('Carpets', language: 'en'), ['carpets']);
+      expect(suggested('Домино'), ['домин']);
+    });
+
     test('С-04 a name no topic knows is offered itself, cut', () {
       expect(suggested('Аквапарк'), ['аквапарк']);
       expect(suggested('Рыбалка'), ['рыбалк']);

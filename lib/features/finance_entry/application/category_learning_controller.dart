@@ -94,22 +94,22 @@ class CategoryLearningController extends Notifier<CategoryLearningState> {
   /// Takes in what the form is about to send.
   ///
   /// [sentence] is null when the form has none, which is also how it looks
-  /// after going back from the review: the sentence read before then still
-  /// stands, and so does how its category was chosen while it is the same.
+  /// after going back from the review: the one read before then still stands.
   void consider({
     required String? sentence,
     required FinanceCategory? category,
     required bool chosenByHand,
   }) {
-    final sameCategory = category?.categoryId == _category?.categoryId;
-    if (sentence != null) {
-      _sentence = sentence;
-      _chosenByHand = chosenByHand;
-    } else if (!sameCategory) {
-      _chosenByHand = chosenByHand;
-    }
-    if (sentence != null || !sameCategory) _category = category;
+    _sentence = sentence ?? _sentence;
+    _category = category;
+    _chosenByHand = chosenByHand;
   }
+
+  /// Whether the category last sent was found by its sentence. A form opened
+  /// again after the review has to know: the next sentence may withdraw what a
+  /// sentence found, and never what the person chose (issue 0011).
+  bool wasFoundBySentence(String categoryId) =>
+      _category?.categoryId == categoryId && !_chosenByHand;
 
   /// The operation was accepted: asks, if there is something to ask.
   Future<void> ask() async {

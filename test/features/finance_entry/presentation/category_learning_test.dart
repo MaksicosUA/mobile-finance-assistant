@@ -167,6 +167,31 @@ void main() {
     expect(robot.shows(question), isFalse);
   });
 
+  testWidgets('З-12 nor one it found by the name alone', (tester) async {
+    final robot = await openEntry(tester);
+    robot.server.named('Дети').words = [];
+    await robot.say('дети 20');
+    expect(robot.chosen, 'Дети');
+    await robot.record();
+
+    expect(robot.recorded, hasLength(1));
+    expect(robot.shows(question), isFalse);
+  });
+
+  testWidgets('З-12 going back to edit does not make it a choice by hand', (
+    tester,
+  ) async {
+    final robot = await openEntry(tester);
+    robot.server.named('Дети').words = [];
+    await robot.say('дети 20');
+    await robot.review();
+    await robot.tap(const Key('finance-edit'));
+    await robot.record();
+
+    expect(robot.recorded, hasLength(1));
+    expect(robot.shows(question), isFalse);
+  });
+
   testWidgets('З-13 a category changed by hand is', (tester) async {
     final robot = await openEntry(tester);
     await robot.say('купил в магазине краску за 20');

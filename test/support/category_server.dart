@@ -20,6 +20,9 @@ class CategoryServer implements FinanceEntryRepositoryClient {
   final Set<String> offline = {};
 
   int created = 0;
+
+  /// Requests to create, whether or not they were accepted.
+  int createAttempts = 0;
   int restored = 0;
 
   /// Every accepted or refused attempt to store words, as it was sent.
@@ -86,6 +89,7 @@ class CategoryServer implements FinanceEntryRepositoryClient {
   Future<FinanceEntryResult<ManagedFinanceCategory>> createCategory(
     CreateCategoryCommand command,
   ) async {
+    createAttempts += 1;
     await null;
     if (offline.contains('createCategory')) {
       return _refuse(FinanceEntryFailureKind.offline);
@@ -183,7 +187,8 @@ class CategoryServer implements FinanceEntryRepositoryClient {
   );
 
   /// Reads a sentence the way the parser does, as far as categories go: the
-  /// longest word of a category that starts a word of the sentence.
+  /// longest of a category's words that starts a word of the sentence, or of
+  /// the category's own name written out in it.
   @override
   Future<FinanceEntryResult<OperationProposal>> parseOperationText({
     required String text,
@@ -204,6 +209,11 @@ class CategoryServer implements FinanceEntryRepositoryClient {
       var weight = 0;
       for (final category in categories) {
         if (category.hidden || category.direction != direction) continue;
+        final name = category.name.toLowerCase();
+        if (name.length > weight && text.toLowerCase().contains(name)) {
+          best = category;
+          weight = name.length;
+        }
         for (final keyword in category.words) {
           if (keyword.length > weight &&
               spoken.any((word) => word.startsWith(keyword))) {
