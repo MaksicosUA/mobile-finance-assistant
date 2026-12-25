@@ -144,7 +144,7 @@ AuthSession session({required String access, required String revision}) {
   final now = DateTime.now().toUtc();
   return AuthSession(
     accessToken: access,
-    refreshToken: 'refresh-$revision',
+    refreshToken: 'refresh-$access',
     accessExpiresAtUtc: now.add(const Duration(minutes: 10)),
     refreshExpiresAtUtc: now.add(const Duration(days: 30)),
     cacheScopeId: 'scope-1',
@@ -214,7 +214,7 @@ void main() {
 
   Future<AuthRefreshResult> renew() async {
     renewals++;
-    store.current = session(access: 'new-key', revision: 'revision-2');
+    store.current = session(access: 'new-key', revision: 'revision-1');
     return AuthRefreshResult.recovered;
   }
 
