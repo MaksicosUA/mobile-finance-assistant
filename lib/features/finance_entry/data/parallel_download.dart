@@ -31,8 +31,8 @@ const int downloadPieceBytes = 1024 * 1024;
 /// the pieces make the right file is for the caller to check: here they are only
 /// put in their places.
 ///
-/// A connection that broke after bringing something goes on, one that brought
-/// nothing does not. What broke the line is thrown once none is left. A refusal
+/// A connection that never brought anything does not try again; one that did
+/// gives up after three tries in a row without a byte. What broke the line is thrown once none is left. A refusal
 /// to let us in, or a phone that cannot keep the file, ends all of them at once.
 ///
 /// Throws a [FormatException] when the server answers the first request with
@@ -97,6 +97,10 @@ final class _Download {
 
   /// The pieces some connection is asking for or bringing.
   final Set<int> _taken = {};
+
+  /// How often a piece was asked for in vain. One that does not come is left to
+  /// the beginning, so that not every connection breaks on the same place.
+  final Map<int, int> _inVain = {};
 
   /// Whether the server gives pieces. Once it has refused one, the beginning
   /// goes on to the end of the file by itself.
@@ -225,8 +229,10 @@ final class _Download {
         _changed = Completer<void>();
         changed.complete();
       }
+      me.everBrought = me.everBrought || me.brought > 0;
+      me.emptyTries = broke && me.brought == 0 ? me.emptyTries + 1 : 0;
       if (!broke) continue;
-      if (me.brought == 0) return;
+      if (me.emptyTries == (me.everBrought ? _emptyTriesAllowed : 1)) return;
       await Future.any([Future<void>.delayed(retryPause), _cancel.whenCancel]);
     }
   }
@@ -247,6 +253,7 @@ final class _Download {
     for (var offset = last; offset >= _front; offset -= pieceBytes) {
       if (offset == _front && _frontTaken) return null;
       if (_taken.contains(offset)) continue;
+      if ((_inVain[offset] ?? 0) >= _vainTriesAllowed) continue;
       if ((_pieces[offset] ?? 0) == _sizeOf(offset)) continue;
       return (me) => _bringPiece(me, offset);
     }
@@ -272,7 +279,9 @@ final class _Download {
         answer = given;
       } else {
         final limit = _frontLimit;
-        answer = await _ask('bytes=$_front-${limit == null ? '' : limit - 1}');
+        answer = await _ask(
+          'bytes=$_front-${limit == _total ? '' : limit! - 1}',
+        );
         if (answer.statusCode == HttpStatus.ok) {
           // The whole file again: what is here already is passed over.
           skipped = _front;
@@ -352,6 +361,9 @@ final class _Download {
       if (me.brought == 0) throw const HttpException('Nothing came.');
     } finally {
       _taken.remove(offset);
+      if (me.brought == 0) {
+        _inVain[offset] = (_inVain[offset] ?? 0) + 1;
+      }
       if (_pieces[offset] == 0) _pieces.remove(offset);
     }
   }
@@ -447,7 +459,15 @@ final class _Connection {
 
   /// How much the task at hand has brought.
   int brought = 0;
+
+  /// Whether it has ever brought anything, and how often in a row it did not.
+  bool everBrought = false;
+  int emptyTries = 0;
 }
+
+const int _emptyTriesAllowed = 3;
+
+const int _vainTriesAllowed = 2;
 
 const Set<int?> _accepted = {
   HttpStatus.ok,
